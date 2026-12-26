@@ -1,0 +1,6 @@
+{
+  "name": "Tsemex Business Group",
+  "description": "Corporate website for Tsemex Business Group, a diversified group spanning global enterprise, real estate, electromechanical engineering, trading, investment, and construction.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

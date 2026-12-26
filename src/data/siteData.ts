@@ -21,7 +21,7 @@ export const MEDIA_ASSETS = {
  * set `officialLogoUrl` to that asset path. BrandMark automatically renders it with preserved proportions.
  */
 export const BRAND_CONFIG = {
-  officialLogoUrl: '' as string,
+  officialLogoUrl: '/assets/aistudio/tsemex-logo_1c676d4c.png' as string,
   primaryBlue: '#00529C',
   logoRed: '#ED1C24',
   skyBlue: '#00AEEF',

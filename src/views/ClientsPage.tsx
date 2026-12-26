@@ -12,19 +12,19 @@ function LogoDirectoryGrid({ items }: { items: PartnerItem[] }) {
   const { pick } = useLanguage();
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
       {items.map((item, idx) => (
-        <Reveal key={item.id} delayMs={idx * 45}>
-          <div className="h-full bg-white dark:bg-[#112A48] border border-slate-200/80 dark:border-white/10 p-8 flex flex-col justify-between transition-all hover:-translate-y-1 hover:shadow-md">
-            <div className="h-24 flex items-center justify-center bg-[#F4F6F9] dark:bg-[#0D223B] px-6 mb-6">
+        <Reveal key={item.id} delayMs={idx * 40}>
+          <div className="h-full bg-white dark:bg-[#112A48] border border-slate-200/80 dark:border-white/10 p-5 flex flex-col justify-between transition-all hover:-translate-y-0.5 hover:shadow-md">
+            <div className="h-18 flex items-center justify-center bg-[#F4F6F9] dark:bg-[#0D223B] px-4 mb-4">
               {item.logoUrl ? (
                 <img
                   src={item.logoUrl}
                   alt={item.name}
-                  className="max-h-14 max-w-full w-auto h-auto object-contain"
+                  className="max-h-12 max-w-full w-auto h-auto object-contain"
                 />
               ) : (
-                <span className="font-mono text-sm font-bold tracking-[0.14em] text-[#00529C] dark:text-[#00AEEF] text-center">
+                <span className="font-mono text-xs font-bold tracking-[0.14em] text-[#00529C] dark:text-[#00AEEF] text-center">
                   {item.code}
                 </span>
               )}
@@ -33,10 +33,10 @@ function LogoDirectoryGrid({ items }: { items: PartnerItem[] }) {
               <p className="text-[11px] font-semibold text-[#00AEEF] mb-1">
                 {item.sector}
               </p>
-              <h3 className="font-display text-2xl font-semibold text-[#0B1F35] dark:text-white leading-snug">
+              <h3 className="font-display text-lg font-semibold text-[#0B1F35] dark:text-white leading-snug">
                 {item.name}
               </h3>
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed line-clamp-3">
                 {pick(item.description)}
               </p>
             </div>

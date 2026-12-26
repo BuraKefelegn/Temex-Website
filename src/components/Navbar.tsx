@@ -21,6 +21,7 @@ import { useTheme } from '../context/ThemeContext';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { BrandMark } from './BrandMark';
+import { MegaMenuPanel, type MegaMenuColumnItem } from './MegaMenuPanel';
 
 export function Navbar() {
   const pathname = usePathname() || '/';
@@ -52,7 +53,7 @@ export function Navbar() {
     clearCloseTimer();
     closeTimerRef.current = window.setTimeout(() => {
       setOpenDropdown(null);
-    }, 140);
+    }, 150);
   }, [clearCloseTimer]);
 
   useEffect(() => {
@@ -83,22 +84,103 @@ export function Navbar() {
     setOpenDropdown(null);
   }, [pathname]);
 
-  const aboutLinks = [
-    { label: t('navWhoWeAre'), to: '/about#who-we-are' },
-    { label: t('navMissionVision'), to: '/about#mission-vision' },
-    { label: t('navTeam'), to: '/team' },
-    { label: t('navTestimonials'), to: '/testimonials' },
+  const handleAnchorClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
+      clearCloseTimer();
+      setOpenDropdown(null);
+      setMobileOpen(false);
+
+      if (pathname === '/') {
+        const el = document.getElementById(sectionId);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          window.history.replaceState(null, '', `/#${sectionId}`);
+        }
+      }
+    },
+    [clearCloseTimer, pathname]
+  );
+
+  const aboutMenuItems: MegaMenuColumnItem[] = [
+    {
+      id: 'who-we-are',
+      eyebrow: '01 · Overview',
+      title: t('navWhoWeAre'),
+      description: t('aboutMenuWhoDesc'),
+      href: '/about#who-we-are',
+      ctaLabel: t('learnMore'),
+    },
+    {
+      id: 'mission-vision',
+      eyebrow: '02 · Purpose',
+      title: t('navMissionVision'),
+      description: t('aboutMenuMissionDesc'),
+      href: '/about#mission-vision',
+      ctaLabel: t('learnMore'),
+    },
+    {
+      id: 'our-team',
+      eyebrow: '03 · Leadership',
+      title: t('navTeam'),
+      description: t('aboutMenuTeamDesc'),
+      href: '/team',
+      ctaLabel: t('learnMore'),
+    },
+    {
+      id: 'testimonials',
+      eyebrow: '04 · Recognition',
+      title: t('navTestimonials'),
+      description: t('aboutMenuTestimonialsDesc'),
+      href: '/testimonials',
+      ctaLabel: t('learnMore'),
+    },
   ];
 
-  const projectLinks = [
-    { label: t('navCompleted'), to: '/projects/completed' },
-    { label: t('navOngoing'), to: '/projects/ongoing' },
+  const companyMenuItems: MegaMenuColumnItem[] = DIRECT_COMPANIES.map((company, idx) => ({
+    id: company.slug,
+    eyebrow: `0${idx + 1} · ${t('megaMenuTitle').split(' ')[0]}`,
+    title: pick(company.name),
+    description: pick(company.summary),
+    href: `/companies/${company.slug}`,
+    ctaLabel: t('learnMore'),
+    external: true,
+    meta: company.subdomainTarget,
+  }));
+
+  const projectMenuItems: MegaMenuColumnItem[] = [
+    {
+      id: 'all-projects',
+      eyebrow: '01 · Portfolio',
+      title: t('navAllProjects'),
+      description: t('projectsMenuAllDesc'),
+      href: '/projects',
+      ctaLabel: t('learnMore'),
+    },
+    {
+      id: 'completed-projects',
+      eyebrow: '02 · Delivered',
+      title: t('navCompleted'),
+      description: t('projectsMenuCompletedDesc'),
+      href: '/projects/completed',
+      ctaLabel: t('learnMore'),
+    },
+    {
+      id: 'ongoing-projects',
+      eyebrow: '03 · Active',
+      title: t('navOngoing'),
+      description: t('projectsMenuOngoingDesc'),
+      href: '/projects/ongoing',
+      ctaLabel: t('learnMore'),
+    },
   ];
 
   const linkClass =
     'nav-underline text-[13px] font-medium whitespace-nowrap shrink-0 text-[#0B1F35] dark:text-slate-100 hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors';
 
+  const isAboutOpen = openDropdown === 'about';
   const isCompaniesOpen = openDropdown === 'companies';
+  const isProjectsOpen = openDropdown === 'projects';
 
   return (
     <div ref={navRef} className="sticky top-0 z-50">
@@ -149,7 +231,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Main Navigation Header (relative so full-width mega menu spans 100% browser width) */}
+      {/* Main Navigation Header (relative so full-width mega menus span 100% browser width) */}
       <header className="relative bg-white/98 dark:bg-[#0B1F35]/98 backdrop-blur-sm border-b border-slate-200 dark:border-white/10 shadow-[0_2px_16px_rgba(0,82,156,0.06)] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[70px] flex items-center justify-between gap-4">
           <Link
@@ -166,60 +248,63 @@ export function Navbar() {
               {t('navHome')}
             </Link>
 
-            {/* About Us Dropdown */}
+            {/* About Us Full-Width Mega Menu Trigger */}
             <div
-              className="relative"
+              className="inline-flex items-center gap-1 py-2"
               onMouseEnter={() => openMenu('about')}
               onMouseLeave={scheduleClose}
             >
-              <button
-                type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'about' ? null : 'about')}
-                aria-expanded={openDropdown === 'about'}
+              <Link
+                href="/#about-us"
+                onClick={(e) => handleAnchorClick(e, 'about-us')}
                 data-active={pathname.startsWith('/about') || pathname === '/team' || pathname === '/testimonials'}
-                className={`${linkClass} inline-flex items-center gap-1 cursor-pointer`}
+                className={linkClass}
               >
                 {t('navAbout')}
+              </Link>
+              <button
+                type="button"
+                aria-label="Toggle About Us menu"
+                aria-expanded={isAboutOpen}
+                aria-controls="about-mega-menu"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdown(isAboutOpen ? null : 'about');
+                }}
+                className="p-0.5 text-[#0B1F35] dark:text-slate-200 hover:text-[#ED1C24] transition-colors cursor-pointer"
+              >
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${openDropdown === 'about' ? 'rotate-180' : ''}`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${isAboutOpen ? 'rotate-180 text-[#ED1C24]' : ''}`}
                   aria-hidden="true"
                 />
               </button>
-              {openDropdown === 'about' && (
-                <div className="absolute left-0 top-full pt-3 w-52">
-                  <div className="bg-white dark:bg-[#0D223B] border border-slate-200 dark:border-white/15 shadow-xl py-1.5">
-                    {aboutLinks.map((item) => (
-                      <Link
-                        key={item.to}
-                        href={item.to}
-                        onClick={() => setOpenDropdown(null)}
-                        className="block px-4 py-2.5 text-[13px] text-[#0B1F35] dark:text-slate-100 hover:bg-[#F4F6F9] dark:hover:bg-[#112A48] hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors whitespace-nowrap"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Our Companies Full-Width Mega Menu Trigger */}
             <div
+              className="inline-flex items-center gap-1 py-2"
               onMouseEnter={() => openMenu('companies')}
               onMouseLeave={scheduleClose}
             >
+              <Link
+                href="/#our-companies"
+                onClick={(e) => handleAnchorClick(e, 'our-companies')}
+                data-active={pathname.startsWith('/companies')}
+                className={linkClass}
+              >
+                {t('navCompanies')}
+              </Link>
               <button
                 type="button"
+                aria-label="Toggle Our Companies menu"
+                aria-expanded={isCompaniesOpen}
+                aria-controls="companies-mega-menu"
                 onClick={() => {
                   clearCloseTimer();
                   setOpenDropdown(isCompaniesOpen ? null : 'companies');
                 }}
-                aria-expanded={isCompaniesOpen}
-                aria-controls="companies-mega-menu"
-                data-active={pathname.startsWith('/companies')}
-                className={`${linkClass} inline-flex items-center gap-1 cursor-pointer py-2`}
+                className="p-0.5 text-[#0B1F35] dark:text-slate-200 hover:text-[#ED1C24] transition-colors cursor-pointer"
               >
-                {t('navCompanies')}
                 <ChevronDown
                   className={`w-3.5 h-3.5 transition-transform duration-200 ${isCompaniesOpen ? 'rotate-180 text-[#ED1C24]' : ''}`}
                   aria-hidden="true"
@@ -227,44 +312,44 @@ export function Navbar() {
               </button>
             </div>
 
-            {/* Projects Dropdown */}
+            {/* Projects Full-Width Mega Menu Trigger */}
             <div
-              className="relative"
+              className="inline-flex items-center gap-1 py-2"
               onMouseEnter={() => openMenu('projects')}
               onMouseLeave={scheduleClose}
             >
-              <button
-                type="button"
-                onClick={() => setOpenDropdown(openDropdown === 'projects' ? null : 'projects')}
-                aria-expanded={openDropdown === 'projects'}
+              <Link
+                href="/#our-projects"
+                onClick={(e) => handleAnchorClick(e, 'our-projects')}
                 data-active={pathname.startsWith('/projects')}
-                className={`${linkClass} inline-flex items-center gap-1 cursor-pointer`}
+                className={linkClass}
               >
                 {t('navProjects')}
+              </Link>
+              <button
+                type="button"
+                aria-label="Toggle Projects menu"
+                aria-expanded={isProjectsOpen}
+                aria-controls="projects-mega-menu"
+                onClick={() => {
+                  clearCloseTimer();
+                  setOpenDropdown(isProjectsOpen ? null : 'projects');
+                }}
+                className="p-0.5 text-[#0B1F35] dark:text-slate-200 hover:text-[#ED1C24] transition-colors cursor-pointer"
+              >
                 <ChevronDown
-                  className={`w-3.5 h-3.5 transition-transform duration-200 ${openDropdown === 'projects' ? 'rotate-180' : ''}`}
+                  className={`w-3.5 h-3.5 transition-transform duration-200 ${isProjectsOpen ? 'rotate-180 text-[#ED1C24]' : ''}`}
                   aria-hidden="true"
                 />
               </button>
-              {openDropdown === 'projects' && (
-                <div className="absolute left-0 top-full pt-3 w-52">
-                  <div className="bg-white dark:bg-[#0D223B] border border-slate-200 dark:border-white/15 shadow-xl py-1.5">
-                    {projectLinks.map((item) => (
-                      <Link
-                        key={item.to}
-                        href={item.to}
-                        onClick={() => setOpenDropdown(null)}
-                        className="block px-4 py-2.5 text-[13px] text-[#0B1F35] dark:text-slate-100 hover:bg-[#F4F6F9] dark:hover:bg-[#112A48] hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors whitespace-nowrap"
-                      >
-                        {item.label}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
-            <Link href="/clients" data-active={pathname.startsWith('/clients')} className={linkClass}>
+            <Link
+              href="/#our-clients"
+              onClick={(e) => handleAnchorClick(e, 'our-clients')}
+              data-active={pathname.startsWith('/clients')}
+              className={linkClass}
+            >
               {t('navClients')}
             </Link>
 
@@ -340,8 +425,9 @@ export function Navbar() {
             </button>
 
             <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center px-4 py-2 bg-[#ED1C24] text-white text-[13px] font-semibold hover:bg-[#C8141B] transition-colors whitespace-nowrap shrink-0"
+              href="/#contact-us"
+              onClick={(e) => handleAnchorClick(e, 'contact-us')}
+              className="hidden sm:inline-flex items-center px-4 py-2 bg-[#00529C] text-white text-[13px] font-semibold hover:bg-[#003A70] dark:bg-[#ED1C24] dark:hover:bg-[#C8141B] transition-colors whitespace-nowrap shrink-0"
             >
               {t('navContact')}
             </Link>
@@ -359,90 +445,45 @@ export function Navbar() {
           </div>
         </div>
 
-        {/* Full-Width Companies Mega Menu Panel (Desktop) */}
-        <div
+        {/* Reusable Full-Width Mega Menus (Desktop) */}
+        <MegaMenuPanel
+          id="about-mega-menu"
+          regionLabel={t('navAbout')}
+          isOpen={isAboutOpen}
+          columns={4}
+          items={aboutMenuItems}
+          footerNote={t('aboutMenuFooterNote')}
+          footerLink={{ label: t('aboutMenuFooterLink'), href: '/about' }}
+          onMouseEnter={() => openMenu('about')}
+          onMouseLeave={scheduleClose}
+          onNavigate={() => setOpenDropdown(null)}
+        />
+
+        <MegaMenuPanel
           id="companies-mega-menu"
-          role="region"
-          aria-label={t('megaMenuTitle')}
+          regionLabel={t('megaMenuTitle')}
+          isOpen={isCompaniesOpen}
+          columns={3}
+          items={companyMenuItems}
+          footerNote={t('megaMenuSubtitle')}
+          footerLink={{ label: t('viewAllCompanies'), href: '/companies' }}
           onMouseEnter={() => openMenu('companies')}
           onMouseLeave={scheduleClose}
-          className={`hidden xl:block absolute left-0 right-0 top-full w-full z-40 transition-all duration-250 ease-out origin-top ${
-            isCompaniesOpen
-              ? 'opacity-100 translate-y-0 pointer-events-auto visible'
-              : 'opacity-0 -translate-y-2 pointer-events-none invisible'
-          }`}
-        >
-          <div className="w-full bg-white dark:bg-[#0B1F35] border-t-2 border-[#ED1C24] border-b border-b-slate-200 dark:border-b-white/15 shadow-[0_24px_48px_rgba(0,40,85,0.12)] dark:shadow-[0_24px_56px_rgba(0,0,0,0.45)]">
-            <div className="max-w-7xl mx-auto px-6 lg:px-8 py-11">
-              <div className="grid grid-cols-3 divide-x divide-slate-200 dark:divide-white/10">
-                {DIRECT_COMPANIES.map((company, idx) => (
-                  <div
-                    key={company.slug}
-                    className={`flex flex-col justify-between ${
-                      idx === 0 ? 'pr-10' : idx === 1 ? 'px-10' : 'pl-10'
-                    }`}
-                  >
-                    <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#00529C]/75 dark:text-[#00AEEF] mb-3">
-                        0{idx + 1} · {t('megaMenuTitle').split(' ')[0]}
-                      </p>
-                      <h3 className="font-display text-[1.65rem] leading-[1.18] font-semibold text-[#C8141B] dark:text-[#FF6B70]">
-                        <a
-                          href={`/companies/${company.slug}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => setOpenDropdown(null)}
-                          className="hover:text-[#00529C] dark:hover:text-white transition-colors"
-                        >
-                          {pick(company.name)}
-                        </a>
-                      </h3>
-                      <p className="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-[1.7] max-w-sm">
-                        {pick(company.summary)}
-                      </p>
-                    </div>
+          onNavigate={() => setOpenDropdown(null)}
+        />
 
-                    <div className="mt-7 pt-5 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-4">
-                      <a
-                        href={`/companies/${company.slug}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={() => setOpenDropdown(null)}
-                        className="group inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#C8141B] dark:hover:text-[#F8EF22] transition-colors"
-                      >
-                        <span>{t('learnMore')}</span>
-                        <ArrowRight
-                          className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
-                          aria-hidden="true"
-                        />
-                        <ExternalLink className="w-3.5 h-3.5 opacity-60" aria-hidden="true" />
-                      </a>
-                      {company.subdomainTarget && (
-                        <span className="text-[11px] text-slate-400 dark:text-slate-500 hidden 2xl:inline truncate">
-                          {company.subdomainTarget}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="mt-9 pt-5 border-t border-slate-200/80 dark:border-white/10 flex items-center justify-between gap-4">
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  {t('megaMenuSubtitle')}
-                </p>
-                <Link
-                  href="/companies"
-                  onClick={() => setOpenDropdown(null)}
-                  className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.08em] text-[#00529C] dark:text-[#00AEEF] hover:text-[#C8141B] dark:hover:text-[#F8EF22] transition-colors"
-                >
-                  <span>{t('viewAllCompanies')}</span>
-                  <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
+        <MegaMenuPanel
+          id="projects-mega-menu"
+          regionLabel={t('navProjects')}
+          isOpen={isProjectsOpen}
+          columns={3}
+          items={projectMenuItems}
+          footerNote={t('projectsMenuFooterNote')}
+          footerLink={{ label: t('projectsMenuFooterLink'), href: '/projects' }}
+          onMouseEnter={() => openMenu('projects')}
+          onMouseLeave={scheduleClose}
+          onNavigate={() => setOpenDropdown(null)}
+        />
 
         {/* Mobile Drawer */}
         {mobileOpen && (
@@ -452,6 +493,7 @@ export function Navbar() {
                 {t('navHome')}
               </Link>
 
+              {/* About Us Mobile Accordion */}
               <div>
                 <button
                   type="button"
@@ -464,16 +506,29 @@ export function Navbar() {
                   />
                 </button>
                 {mobileExpanded === 'about' && (
-                  <div className="pb-3 pl-4 space-y-2">
-                    {aboutLinks.map((item) => (
-                      <Link key={item.to} href={item.to} className="block py-1 text-sm text-slate-600 dark:text-slate-300">
-                        {item.label}
-                      </Link>
+                  <div className="pb-4 pl-2 pt-1 space-y-3.5">
+                    {aboutMenuItems.map((item) => (
+                      <div key={item.id} className="pl-3 border-l-2 border-[#ED1C24]/70 dark:border-[#00AEEF]/70">
+                        <p className="text-sm font-semibold text-[#C8141B] dark:text-[#FF6B70]">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                          {item.description}
+                        </p>
+                        <Link
+                          href={item.href}
+                          className="inline-flex items-center gap-1.5 mt-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]"
+                        >
+                          <span>{item.ctaLabel}</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </div>
                     ))}
                   </div>
                 )}
               </div>
 
+              {/* Our Companies Mobile Accordion */}
               <div>
                 <button
                   type="button"
@@ -486,32 +541,29 @@ export function Navbar() {
                   />
                 </button>
                 {mobileExpanded === 'companies' && (
-                  <div className="pb-4 pl-2 pt-2 space-y-4">
-                    {DIRECT_COMPANIES.map((company) => (
-                      <div
-                        key={company.slug}
-                        className="pl-3 border-l-2 border-[#ED1C24]/70 dark:border-[#00AEEF]/70"
-                      >
+                  <div className="pb-4 pl-2 pt-1 space-y-3.5">
+                    {companyMenuItems.map((item) => (
+                      <div key={item.id} className="pl-3 border-l-2 border-[#ED1C24]/70 dark:border-[#00AEEF]/70">
                         <p className="text-sm font-semibold text-[#C8141B] dark:text-[#FF6B70]">
-                          {pick(company.name)}
+                          {item.title}
                         </p>
-                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-1">
-                          {pick(company.summary)}
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                          {item.description}
                         </p>
                         <a
-                          href={`/companies/${company.slug}`}
+                          href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1.5 mt-2 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]"
+                          className="inline-flex items-center gap-1.5 mt-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]"
                         >
-                          <span>{t('learnMore')}</span>
+                          <span>{item.ctaLabel}</span>
                           <ExternalLink className="w-3 h-3" />
                         </a>
                       </div>
                     ))}
                     <Link
                       href="/companies"
-                      className="inline-flex items-center gap-1.5 pt-2 pl-3 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]"
+                      className="inline-flex items-center gap-1.5 pt-1 pl-3 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]"
                     >
                       <span>{t('viewAllCompanies')}</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -520,6 +572,7 @@ export function Navbar() {
                 )}
               </div>
 
+              {/* Projects Mobile Accordion */}
               <div>
                 <button
                   type="button"
@@ -532,17 +585,33 @@ export function Navbar() {
                   />
                 </button>
                 {mobileExpanded === 'projects' && (
-                  <div className="pb-3 pl-4 space-y-2">
-                    {projectLinks.map((item) => (
-                      <Link key={item.to} href={item.to} className="block py-1 text-sm text-slate-600 dark:text-slate-300">
-                        {item.label}
-                      </Link>
+                  <div className="pb-4 pl-2 pt-1 space-y-3.5">
+                    {projectMenuItems.map((item) => (
+                      <div key={item.id} className="pl-3 border-l-2 border-[#ED1C24]/70 dark:border-[#00AEEF]/70">
+                        <p className="text-sm font-semibold text-[#C8141B] dark:text-[#FF6B70]">
+                          {item.title}
+                        </p>
+                        <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-0.5">
+                          {item.description}
+                        </p>
+                        <Link
+                          href={item.href}
+                          className="inline-flex items-center gap-1.5 mt-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]"
+                        >
+                          <span>{item.ctaLabel}</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </div>
                     ))}
                   </div>
                 )}
               </div>
 
-              <Link href="/clients" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
+              <Link
+                href="/#our-clients"
+                onClick={(e) => handleAnchorClick(e, 'our-clients')}
+                className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white"
+              >
                 {t('navClients')}
               </Link>
               <Link href="/news" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
@@ -554,8 +623,9 @@ export function Navbar() {
 
               <div className="pt-4">
                 <Link
-                  href="/contact"
-                  className="block w-full text-center px-5 py-3 bg-[#ED1C24] text-white text-sm font-semibold"
+                  href="/#contact-us"
+                  onClick={(e) => handleAnchorClick(e, 'contact-us')}
+                  className="block w-full text-center px-5 py-3 bg-[#00529C] text-white text-sm font-semibold"
                 >
                   {t('navContact')}
                 </Link>

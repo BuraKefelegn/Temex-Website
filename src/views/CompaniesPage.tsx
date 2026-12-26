@@ -95,46 +95,54 @@ export function CompaniesPage() {
         </div>
       </section>
 
-      {/* Direct Companies Details */}
-      <section className="py-20 lg:py-24 bg-white dark:bg-[#071525]">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 space-y-20">
-          {DIRECT_COMPANIES.map((company, idx) => (
-            <Reveal key={company.slug}>
-              <article className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
-                <div className={`lg:col-span-6 min-h-[300px] overflow-hidden bg-[#00529C] ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                  <ResilientImage
-                    src={company.coverImage}
-                    alt={pick(company.name)}
-                    variant={company.coverVariant}
-                    label={pick(company.name)}
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className={`lg:col-span-6 flex flex-col justify-center ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
-                  <p className="text-xs font-semibold text-[#ED1C24] tabular-nums mb-2">
-                    0{idx + 1}. {company.subdomainTarget}
-                  </p>
-                  <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
-                    {pick(company.name)}
-                  </h2>
-                  <p className="text-sm font-medium text-[#00AEEF] mt-2">{pick(company.sector)}</p>
-                  <div className="w-12 h-[3px] bg-[#ED1C24] my-5" />
-                  <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">{pick(company.summary)}</p>
-                  <div className="mt-8">
-                    <a
-                      href={`/companies/${company.slug}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#00529C] text-white text-sm font-semibold hover:bg-[#003A70] transition-colors"
-                    >
-                      <span>{t('learnMore')}</span>
-                      <ArrowUpRight className="w-4 h-4" />
-                    </a>
+      {/* Direct Companies Compact Grid */}
+      <section className="py-16 lg:py-20 bg-white dark:bg-[#071525]">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DIRECT_COMPANIES.map((company, idx) => (
+              <Reveal key={company.slug} delayMs={idx * 60}>
+                <article className="group h-full flex flex-col bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md">
+                  <a
+                    href={`/companies/${company.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block aspect-[16/10] overflow-hidden bg-[#00529C]"
+                  >
+                    <ResilientImage
+                      src={company.coverImage}
+                      alt={pick(company.name)}
+                      variant={company.coverVariant}
+                      label={pick(company.name)}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </a>
+                  <div className="p-5 flex flex-col flex-1">
+                    <p className="text-[11px] font-semibold text-[#ED1C24] tabular-nums mb-1.5">
+                      0{idx + 1}. {company.subdomainTarget}
+                    </p>
+                    <h2 className="font-display text-xl font-semibold text-[#00529C] dark:text-white leading-snug">
+                      {pick(company.name)}
+                    </h2>
+                    <p className="text-xs font-medium text-[#00AEEF] mt-1">{pick(company.sector)}</p>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2.5 line-clamp-3 flex-1">
+                      {pick(company.summary)}
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10">
+                      <a
+                        href={`/companies/${company.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors"
+                      >
+                        <span>{t('learnMore')}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
                   </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
+                </article>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
     </div>

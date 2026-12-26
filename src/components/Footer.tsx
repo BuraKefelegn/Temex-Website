@@ -16,8 +16,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link href="/" aria-label="Tsemex Business Group Home">
-              <BrandMark tone="light" />
+            <Link href="/" aria-label="Tsemex Business Group Home" className="inline-block">
+              <BrandMark tone="light" size="footer" />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
               {t('footerSummary')}

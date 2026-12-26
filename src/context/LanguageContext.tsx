@@ -22,11 +22,24 @@ const UI_TEXT = {
     navProjects: 'Projects',
     navCompleted: 'Completed Projects',
     navOngoing: 'Ongoing Projects',
+    navAllProjects: 'All Projects',
     navClients: 'Clients & Partners',
     navNews: 'News',
     navCareers: 'Careers',
     navContact: 'Contact Us',
     opensNewTab: 'Opens in new tab',
+    // Mega menu descriptions
+    aboutMenuWhoDesc: 'Multi-industry Ethiopian business group established in 2001 across infrastructure, real estate, and trade.',
+    aboutMenuMissionDesc: 'Our commitment to superior quality, ethical transparency, clean water solutions, and national progress.',
+    aboutMenuTeamDesc: 'Meet the executive leaders guiding strategy and operations across Tsemex Business Group.',
+    aboutMenuTestimonialsDesc: 'Certificates, client appreciation letters, and endorsements from institutional partners.',
+    aboutMenuFooterNote: 'Explore our corporate heritage, governance, and stakeholder recognition.',
+    aboutMenuFooterLink: 'Open Full About Page',
+    projectsMenuAllDesc: 'Browse the complete portfolio of completed and ongoing engineering, water, building, and hospitality works.',
+    projectsMenuCompletedDesc: 'Commissioned WWTP plants, municipal water supplies, and flagship residential developments.',
+    projectsMenuOngoingDesc: 'Active luxury hotel developments and industrial water infrastructure mandates across Ethiopia.',
+    projectsMenuFooterNote: 'Filter projects by status or by operating company across the group.',
+    projectsMenuFooterLink: 'Explore Full Project Archive',
     // Theme & Lang
     switchToDark: 'Dark mode',
     switchToLight: 'Light mode',
@@ -45,6 +58,12 @@ const UI_TEXT = {
       'Established in 2001 as an importer and distributor, Tsemex has grown into a major multi-industry business corporation in Ethiopia operating through legally independent sister companies managed under a unified corporate system.',
     aboutP2:
       'From pioneering wastewater treatment technology and Grade-1 electromechanical execution to luxury apartments, hospitality developments, commercial trading, and civil construction, Tsemex delivers quality built to endure.',
+    missionTitle: 'Our Mission',
+    missionText:
+      'To satisfy valued customers by exceeding expectations through superior quality, robust engineering, unswerving commitment to business ethics, transparency, and high-standard customer care.',
+    visionTitle: 'Our Vision',
+    visionText:
+      'To pioneer advanced technology integration — including waste and water treatment solutions — deliver excellence in infrastructure, hospitality, and real estate, and support national development goals such as clean water access.',
     pillar1Title: 'Superior Quality',
     pillar1Desc: 'Robust engineering and execution standards across every contract.',
     pillar2Title: 'Business Ethics',
@@ -52,10 +71,12 @@ const UI_TEXT = {
     pillar3Title: 'National Impact',
     pillar3Desc: 'Advancing clean water, modern infrastructure, and hospitality.',
     readMore: 'Read More',
-    // Slider
+    // Companies / Slider
     sliderEyebrow: 'Our Companies & Units',
     sliderTitle: 'Six Pillars of Tsemex Business Group',
-    sliderSubtitle: 'Swipe or navigate to explore our three direct companies and three specialized operating divisions.',
+    sliderSubtitle: 'Explore our three direct group companies and three specialized divisions operating under Tsemex Global Enterprise Plc.',
+    directCompaniesTitle: 'Direct Group Companies',
+    businessUnitsLabel: 'Specialized Business Units under Tsemex Global Enterprise Plc',
     learnMore: 'Learn More',
     discoverMore: 'Discover More',
     viewAllCompanies: 'View Full Group Structure',
@@ -64,6 +85,7 @@ const UI_TEXT = {
     // Projects
     projectsEyebrow: 'Portfolio Showcase',
     projectsTitle: 'Key Completed & Ongoing Projects',
+    viewAllProjects: 'View All Projects',
     filterAll: 'All',
     filterCompleted: 'Completed',
     filterOngoing: 'Ongoing',
@@ -83,6 +105,16 @@ const UI_TEXT = {
     clientsLink: 'View Clients Directory',
     partnersNote:
       'Includes publicly documented collaborators from tsemex.com alongside upload-ready logo slots manageable via the Admin Dashboard.',
+    // Team
+    ourTeamEyebrow: 'Leadership & Governance',
+    ourTeamTitle: 'Our Team',
+    ourTeamSubtitle: 'Executive leadership guiding strategy, engineering delivery, and corporate stewardship across the group.',
+    viewAllTeam: 'View All Team Members',
+    // Testimonials
+    testimonialsEyebrow: 'Recognition & Endorsements',
+    testimonialsTitle: 'Testimonials',
+    testimonialsSubtitle: 'Project appreciation certificates, client recognition photos, and institutional partner endorsements.',
+    viewAllTestimonials: 'View All Testimonials',
     // News
     newsEyebrow: 'Press & Insights',
     newsTitle: 'Latest News',
@@ -95,12 +127,18 @@ const UI_TEXT = {
       'Join engineers, project leaders, analysts, and commercial specialists delivering vital infrastructure and business solutions across Ethiopia.',
     exploreVacancies: 'Explore All Vacancies',
     applyNow: 'Apply Now',
-    // Contact CTA
+    // Contact CTA & Form
     contactEyebrow: 'Start a Conversation',
-    contactTitle: 'Partner With Tsemex Business Group',
+    contactTitle: 'Contact Us',
     contactSubtitle:
       'Connect with our Addis Ababa head office for electromechanical engineering, water works, construction tenders, real estate, trading, or investment partnerships.',
-    contactButton: 'Contact Our Desk',
+    contactButton: 'Send Message',
+    contactFormSuccess: 'Thank you. Your message has been received.',
+    contactSendAnother: 'Send Another Message',
+    fullNamePlaceholder: 'Full Name *',
+    emailPlaceholder: 'Email Address *',
+    phonePlaceholder: 'Telephone',
+    messagePlaceholder: 'Message *',
     directInquiries: 'Head Office Details',
     // Footer
     footerSummary:
@@ -123,11 +161,24 @@ const UI_TEXT = {
     navProjects: 'ፕሮጀክቶች',
     navCompleted: 'የተጠናቀቁ ፕሮጀክቶች',
     navOngoing: 'በሂደት ላይ ያሉ ፕሮጀክቶች',
+    navAllProjects: 'ሁሉም ፕሮጀክቶች',
     navClients: 'ደንበኞች እና አጋሮች',
     navNews: 'ዜናዎች',
     navCareers: 'ስራዎች',
     navContact: 'ያግኙን',
     opensNewTab: 'በአዲስ ትር ይከፈታል',
+    // Mega menu descriptions
+    aboutMenuWhoDesc: 'ከ2001 ጀምሮ በመሰረተ-ልማት፣ ሪል እስቴት እና ንግድ ዘርፎች የተሰማራ ሁለገብ የኢትዮጵያ የንግድ ቡድን።',
+    aboutMenuMissionDesc: 'ለላቀ ጥራት፣ ለንግድ ስነ-ምግባር፣ ለንጹህ ውሃ መፍትሄዎች እና ለሀገር ልማት ያለን ቁርጠኝነት።',
+    aboutMenuTeamDesc: 'በጸሜክስ ቢዝነስ ግሩፕ ስትራቴጂን እና ስራዎችን የሚመሩ ስራ አስፈጻሚዎችን ይወቁ።',
+    aboutMenuTestimonialsDesc: 'ከተቋማዊ አጋሮችና ደንበኞች የተገኙ የምስክር ወረቀቶች፣ የምስጋና ደብዳቤዎች እና እውቅናዎች።',
+    aboutMenuFooterNote: 'የቡድኑን ታሪክ፣ አስተዳደር እና የተቋማዊ እውቅናዎችን ይመልከቱ።',
+    aboutMenuFooterLink: 'ሙሉ ስለ እኛ ገጽ ይክፈቱ',
+    projectsMenuAllDesc: 'የተጠናቀቁ እና በሂደት ላይ ያሉ የምህንድስና፣ የውሃ፣ የግንባታ እና የሆስፒታሊቲ ፕሮጀክቶችን ይመልከቱ።',
+    projectsMenuCompletedDesc: 'የተመረቁ የፍሳሽ ማጣሪያ ጣቢያዎች፣ የውሃ አቅርቦት ስራዎች እና የመኖሪያ ልማቶች።',
+    projectsMenuOngoingDesc: 'በመላው ኢትዮጵያ በሂደት ላይ ያሉ የሆቴል እና የኢንዱስትሪ ውሃ መሰረተ-ልማት ፕሮጀክቶች።',
+    projectsMenuFooterNote: 'ፕሮጀክቶችን በሁኔታ ወይም በኩባንያ ያጣሩ።',
+    projectsMenuFooterLink: 'ሁሉንም ፕሮጀክቶች ያስሱ',
     // Theme & Lang
     switchToDark: 'ጨለማ ገጽታ',
     switchToLight: 'ብሩህ ገጽታ',
@@ -146,6 +197,12 @@ const UI_TEXT = {
       'በ2001 እንደ አስመጪ እና አከፋፋይ የተመሰረተው ጸሜክስ፣ በአሁኑ ጊዜ በኢትዮጵያ ውስጥ በተለያዩ ዘርፎች የተሰማሩ ህጋዊ ነፃ እህት ኩባንያዎችን በአንድ ወጥ ስርዓት የሚያስተዳድር ታላቅ የንግድ ኮርፖሬሽን ሆኗል።',
     aboutP2:
       'የፍሳሽ ማጣሪያ ቴክኖሎጂ እና የደረጃ 1 ኤሌክትሮሜካኒካል ስራዎችን ከዘመናዊ አፓርታማዎች፣ ሆቴሎች፣ የንግድ ስራዎች እና የሲቪል ግንባታዎች ጋር በማቀናጀት ዘላቂ ጥራት ያቀርባል።',
+    missionTitle: 'ተልዕኮአችን',
+    missionText:
+      'በላቀ ጥራት፣ በጠንካራ ምህንድስና፣ በንግድ ስነ-ምግባር፣ በግልጽነት እና በከፍተኛ የደንበኞች አገልግሎት የደንበኞችን ተስፋ በማለፍ ማርካት።',
+    visionTitle: 'ራዕያችን',
+    visionText:
+      'ዘመናዊ የውሃ እና ፍሳሽ ማጣሪያ ቴክኖሎጂዎችን በማስፋፋት፣ በመሰረተ-ልማት፣ ሆስፒታሊቲ እና ሪል እስቴት የላቀ ውጤት ማስመዝገብ እና የሀገር ልማትን መደገፍ።',
     pillar1Title: 'የላቀ ጥራት',
     pillar1Desc: 'በእያንዳንዱ ስራ ላይ ጠንካራ የምህንድስና እና የአፈጻጸም ደረጃ።',
     pillar2Title: 'የንግድ ስነ-ምግባር',
@@ -153,10 +210,12 @@ const UI_TEXT = {
     pillar3Title: 'ሀገራዊ አስተዋጽኦ',
     pillar3Desc: 'ንጹህ ውሃ፣ ዘመናዊ መሰረተ-ልማት እና ሆስፒታሊቲን ማሳደግ።',
     readMore: 'ተጨማሪ ያንብቡ',
-    // Slider
+    // Companies / Slider
     sliderEyebrow: 'ኩባንያዎቻችን እና ክፍሎቻችን',
     sliderTitle: 'የጸሜክስ ቢዝነስ ግሩፕ ስድስቱ ምሰሶዎች',
-    sliderSubtitle: 'ሶስቱን ቀጥተኛ ኩባንያዎች እና ሶስቱን ልዩ የስራ ክፍሎች ለማሰስ ያንሸራትቱ ወይም ቀስቶቹን ይጠቀሙ።',
+    sliderSubtitle: 'ሶስቱን ቀጥተኛ ኩባንያዎች እና በጸሜክስ ግሎባል ኢንተርፕራይዝ ስር ያሉ ሶስቱን ልዩ ክፍሎች ያስሱ።',
+    directCompaniesTitle: 'ቀጥተኛ የቡድኑ ኩባንያዎች',
+    businessUnitsLabel: 'በጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ ስር ያሉ ልዩ ክፍሎች',
     learnMore: 'ተጨማሪ ይወቁ',
     discoverMore: 'ተጨማሪ ይመልከቱ',
     viewAllCompanies: 'ሙሉ የቡድኑን መዋቅር ይመልከቱ',
@@ -165,6 +224,7 @@ const UI_TEXT = {
     // Projects
     projectsEyebrow: 'የፕሮጀክት ስብስብ',
     projectsTitle: 'ዋና ዋና የተጠናቀቁ እና በሂደት ላይ ያሉ ፕሮጀክቶች',
+    viewAllProjects: 'ሁሉንም ፕሮጀክቶች ይመልከቱ',
     filterAll: 'ሁሉም',
     filterCompleted: 'የተጠናቀቁ',
     filterOngoing: 'በሂደት ላይ ያሉ',
@@ -184,6 +244,16 @@ const UI_TEXT = {
     clientsLink: 'የደንበኞች ማውጫ',
     partnersNote:
       'ከ tsemex.com የተወሰዱ ይፋዊ አጋሮችን እና በአስተዳደር ዳሽቦርድ የሚጨመሩ የሎጎ ቦታዎችን ያካትታል።',
+    // Team
+    ourTeamEyebrow: 'አመራር እና አስተዳደር',
+    ourTeamTitle: 'አመራር እና ቡድናችን',
+    ourTeamSubtitle: 'የቡድኑን ስትራቴጂ፣ የምህንድስና አፈጻጸም እና አስተዳደር የሚመሩ ስራ አስፈጻሚዎች።',
+    viewAllTeam: 'ሁሉንም የቡድን አባላት ይመልከቱ',
+    // Testimonials
+    testimonialsEyebrow: 'እውቅና እና ምስክርነቶች',
+    testimonialsTitle: 'ምስክርነቶች',
+    testimonialsSubtitle: 'የፕሮጀክት ምስጋና የምስክር ወረቀቶች፣ የደንበኛ እውቅና ፎቶዎች እና የተቋማዊ አጋሮች አስተያየቶች።',
+    viewAllTestimonials: 'ሁሉንም ምስክርነቶች ይመልከቱ',
     // News
     newsEyebrow: 'ዜና እና እይታዎች',
     newsTitle: 'የቅርብ ጊዜ ዜናዎች',
@@ -196,12 +266,18 @@ const UI_TEXT = {
       'በኢትዮጵያ ውስጥ ወሳኝ መሰረተ-ልማቶችን እና የንግድ መፍትሄዎችን የሚያቀርቡ መሐንዲሶችን፣ የፕሮጀክት መሪዎችን እና ባለሙያዎችን ይቀላቀሉ።',
     exploreVacancies: 'ሁሉንም ክፍት ስራዎች ይመልከቱ',
     applyNow: 'አሁን ያመልክቱ',
-    // Contact CTA
+    // Contact CTA & Form
     contactEyebrow: 'ውይይት ይጀምሩ',
-    contactTitle: 'ከጸሜክስ ቢዝነስ ግሩፕ ጋር ይስሩ',
+    contactTitle: 'ያግኙን',
     contactSubtitle:
       'ለኤሌክትሮሜካኒካል ምህንድስና፣ ለውሃ ስራዎች፣ ለግንባታ ጨረታዎች፣ ለሪል እስቴት፣ ለንግድ ወይም ለኢንቨስትመንት አጋርነት ዋና ቢሮአችንን ያግኙ።',
-    contactButton: 'ቢሮአችንን ያግኙ',
+    contactButton: 'መልዕክት ይላኩ',
+    contactFormSuccess: 'እናመሰግናለን። መልዕክትዎ ደርሶናል።',
+    contactSendAnother: 'ሌላ መልዕክት ይላኩ',
+    fullNamePlaceholder: 'ሙሉ ስም *',
+    emailPlaceholder: 'ኢሜይል አድራሻ *',
+    phonePlaceholder: 'ስልክ ቁጥር',
+    messagePlaceholder: 'መልዕክት *',
     directInquiries: 'የዋና ቢሮ መረጃ',
     // Footer
     footerSummary:

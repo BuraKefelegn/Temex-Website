@@ -7,7 +7,11 @@ import { useLanguage } from '../context/LanguageContext';
 import { ResilientImage } from './ResilientImage';
 import { Reveal } from './Reveal';
 
-export function TestimonialGallery() {
+interface TestimonialGalleryProps {
+  compact?: boolean;
+}
+
+export function TestimonialGallery({ compact = false }: TestimonialGalleryProps) {
   const { pick } = useLanguage();
   const imageItems = TESTIMONIALS.filter((item) => item.type === 'image' && item.imageUrl);
   const textItems = TESTIMONIALS.filter((item) => item.type === 'text');
@@ -31,42 +35,50 @@ export function TestimonialGallery() {
   }, [activeIndex, imageItems.length]);
 
   const activeItem = activeIndex !== null ? imageItems[activeIndex] : null;
+  const shownImages = compact ? imageItems.slice(0, 3) : imageItems;
+  const shownText = compact ? textItems.slice(0, 1) : textItems;
 
   return (
-    <div className="space-y-14">
-      {/* Photo-based Testimonials Gallery */}
+    <div className={compact ? 'space-y-6' : 'space-y-12'}>
+      {/* Photo-based Testimonials Gallery (Compact balanced cards) */}
       <div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
-          {imageItems.map((item, idx) => (
-            <Reveal key={item.id} delayMs={idx * 70}>
+        <div
+          className={`grid gap-5 ${
+            compact
+              ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3'
+              : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+          }`}
+        >
+          {shownImages.map((item, idx) => (
+            <Reveal key={item.id} delayMs={idx * 60}>
               <button
                 type="button"
                 onClick={() => setActiveIndex(idx)}
-                className="group w-full text-left bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_30px_rgba(0,82,156,0.12)] cursor-pointer"
+                className="group w-full h-full flex flex-col text-left bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_26px_rgba(0,82,156,0.12)] cursor-pointer"
               >
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#00529C]/10">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#00529C]/10">
                   <ResilientImage
                     src={item.imageUrl!}
                     alt={pick(item.imageLabel || item.personName || 'Testimonial')}
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
                   />
                   <div className="absolute inset-0 bg-[#071525]/0 group-hover:bg-[#071525]/35 transition-colors flex items-center justify-center">
-                    <span className="opacity-0 group-hover:opacity-100 transition-opacity w-11 h-11 bg-white/95 text-[#00529C] flex items-center justify-center shadow-md">
-                      <Expand className="w-5 h-5" aria-hidden="true" />
+                    <span className="opacity-0 group-hover:opacity-100 transition-opacity w-9 h-9 bg-white/95 text-[#00529C] flex items-center justify-center shadow-md">
+                      <Expand className="w-4 h-4" aria-hidden="true" />
                     </span>
                   </div>
                 </div>
-                <div className="p-5">
-                  <p className="text-sm font-semibold text-[#0B1F35] dark:text-white">
+                <div className="p-4 flex flex-col flex-1">
+                  <p className="text-sm font-semibold text-[#0B1F35] dark:text-white leading-snug">
                     {pick(item.personName || '')}
                   </p>
                   {item.designation && (
-                    <p className="text-xs text-[#00529C] dark:text-[#00AEEF] mt-0.5">
+                    <p className="text-xs text-[#00529C] dark:text-[#00AEEF] mt-1 line-clamp-1">
                       {pick(item.designation)}
                     </p>
                   )}
                   {item.organization && (
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                    <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1 line-clamp-1">
                       {pick(item.organization)}
                     </p>
                   )}
@@ -78,20 +90,20 @@ export function TestimonialGallery() {
       </div>
 
       {/* Text-based Testimonials */}
-      {textItems.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {textItems.map((item) => (
+      {shownText.length > 0 && (
+        <div className={`grid gap-5 ${compact ? 'grid-cols-1' : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'}`}>
+          {shownText.map((item) => (
             <Reveal key={item.id}>
-              <blockquote className="bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 p-8 h-full flex flex-col justify-between">
-                <p className="font-display text-xl italic text-[#0B1F35] dark:text-white leading-relaxed">
+              <blockquote className="bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 p-6 h-full flex flex-col justify-between">
+                <p className="font-display text-lg italic text-[#0B1F35] dark:text-white leading-relaxed">
                   “{pick(item.quote || '')}”
                 </p>
-                <footer className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
-                  <p className="text-sm font-semibold text-[#0B1F35] dark:text-white">
+                <footer className="mt-4 pt-3 border-t border-slate-200 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-semibold text-[#0B1F35] dark:text-white">
                     {pick(item.personName || '')}
                   </p>
                   {item.designation && (
-                    <p className="text-xs text-[#00AEEF] mt-0.5">{pick(item.designation)}</p>
+                    <p className="text-xs text-[#00AEEF]">{pick(item.designation)}</p>
                   )}
                 </footer>
               </blockquote>

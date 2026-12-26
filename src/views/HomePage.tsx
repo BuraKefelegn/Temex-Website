@@ -1,47 +1,86 @@
 'use client';
 
-import { useState } from 'react';
-import { ArrowRight, Briefcase, Mail, MapPin, Phone } from 'lucide-react';
+import React, { useState } from 'react';
+import Link from 'next/link';
 import {
-  CAREER_VACANCIES,
+  ArrowRight,
+  ArrowUpRight,
+  CheckCircle2,
+  Clock,
+  Compass,
+  Globe,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Target,
+  User,
+} from 'lucide-react';
+import {
   CLIENTS,
+  COMPANIES,
+  DIRECT_COMPANIES,
+  GLOBAL_ENTERPRISE_UNITS,
   MEDIA_ASSETS,
-  NEWS_ARTICLES,
   PARTNERS,
   PROJECTS,
   SITE_CONTACT,
+  TEAM_MEMBERS,
 } from '../data/siteData';
 import { useLanguage } from '../context/LanguageContext';
-import Link from 'next/link';
-import { CompanySlider } from '../components/CompanySlider';
 import { HeroSlideshow } from '../components/HeroSlideshow';
 import { LogoSlider } from '../components/LogoMarquee';
 import { ResilientImage } from '../components/ResilientImage';
 import { Reveal } from '../components/Reveal';
+import { TestimonialGallery } from '../components/TestimonialGallery';
 
 export function HomePage() {
   const { t, pick } = useLanguage();
   const [projectFilter, setProjectFilter] = useState<'all' | 'completed' | 'ongoing'>('all');
 
+  // Homepage Contact Form state
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactPhone, setContactPhone] = useState('');
+  const [contactTarget, setContactTarget] = useState('group');
+  const [contactMessage, setContactMessage] = useState('');
+  const [contactError, setContactError] = useState('');
+  const [contactSubmitted, setContactSubmitted] = useState(false);
+
   const filteredProjects =
     projectFilter === 'all'
-      ? PROJECTS.slice(0, 4)
-      : PROJECTS.filter((p) => p.status === projectFilter).slice(0, 4);
+      ? PROJECTS.slice(0, 6)
+      : PROJECTS.filter((p) => p.status === projectFilter);
 
-  const leadArticle = NEWS_ARTICLES[0];
-  const secondaryArticles = NEWS_ARTICLES.slice(1, 4);
-  const featuredVacancies = CAREER_VACANCIES.slice(0, 3);
+  const featuredTeam = [...TEAM_MEMBERS].sort((a, b) => a.order - b.order).slice(0, 4);
+
+  const handleContactSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
+      setContactError('Please complete your name, email address, and message.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
+      setContactError('Please enter a valid email address.');
+      return;
+    }
+    setContactError('');
+    setContactSubmitted(true);
+  };
 
   return (
     <div className="bg-white dark:bg-[#071525] text-[#0B1F35] dark:text-slate-100 transition-colors">
-      {/* 1. SIX-SLIDE COMPANY HERO SLIDESHOW */}
+      {/* SECTION 1: HERO SLIDESHOW (6 Company Slides, 1 Discover More Button Each) */}
       <HeroSlideshow />
 
-      {/* 2. ABOUT US */}
-      <section className="py-20 lg:py-28 bg-white dark:bg-[#071525] transition-colors">
+      {/* SECTION 2: ABOUT US (Who We Are + Overview + Mission & Vision) */}
+      <section
+        id="about-us"
+        className="scroll-mt-[106px] py-16 lg:py-20 bg-white dark:bg-[#071525] transition-colors"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
-            <Reveal className="lg:col-span-6 relative min-h-[340px] lg:min-h-[460px] overflow-hidden bg-[#F4F6F9] dark:bg-[#0D223B]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+            <Reveal className="lg:col-span-5 relative min-h-[280px] lg:min-h-[380px] overflow-hidden bg-[#F4F6F9] dark:bg-[#0D223B]">
               <ResilientImage
                 src={MEDIA_ASSETS.corporateAtrium}
                 alt="Grand limestone and skylight corporate atrium"
@@ -49,46 +88,52 @@ export function HomePage() {
               />
             </Reveal>
 
-            <Reveal delayMs={100} className="lg:col-span-6 flex flex-col justify-center">
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-3.5">
+            <Reveal delayMs={80} className="lg:col-span-7 flex flex-col justify-center">
+              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2.5">
                 {t('aboutEyebrow')}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-[#00529C] dark:text-white">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.12] text-[#00529C] dark:text-white">
                 {t('aboutTitle')}
               </h2>
-              <div className="w-12 h-[3px] bg-[#00AEEF] my-6" />
-              <p className="text-base text-slate-600 dark:text-slate-300 leading-[1.75] max-w-xl">
+              <div className="w-12 h-[3px] bg-[#00AEEF] my-5" />
+              <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-[1.7]">
                 {t('aboutP1')}
               </p>
-              <p className="text-base text-slate-600 dark:text-slate-300 leading-[1.75] max-w-xl mt-4">
+              <p className="text-sm sm:text-[15px] text-slate-600 dark:text-slate-300 leading-[1.7] mt-3">
                 {t('aboutP2')}
               </p>
 
-              <div className="mt-8 pt-7 border-t border-slate-200 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div>
-                  <h3 className="text-sm font-bold text-[#00529C] dark:text-[#00AEEF]">{t('pillar1Title')}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    {t('pillar1Desc')}
+              {/* Compact Mission & Vision Cards */}
+              <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="p-5 bg-[#F4F6F9] dark:bg-[#0D223B] border border-slate-200/80 dark:border-white/10">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <Target className="w-4 h-4 text-[#ED1C24] shrink-0" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#00529C] dark:text-white">
+                      {t('missionTitle')}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {t('missionText')}
                   </p>
                 </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#00529C] dark:text-[#00AEEF]">{t('pillar2Title')}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    {t('pillar2Desc')}
-                  </p>
-                </div>
-                <div>
-                  <h3 className="text-sm font-bold text-[#00529C] dark:text-[#00AEEF]">{t('pillar3Title')}</h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-300 mt-1.5 leading-relaxed">
-                    {t('pillar3Desc')}
+
+                <div className="p-5 bg-[#F4F6F9] dark:bg-[#0D223B] border border-slate-200/80 dark:border-white/10">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <Compass className="w-4 h-4 text-[#00AEEF] shrink-0" aria-hidden="true" />
+                    <h3 className="text-sm font-bold text-[#00529C] dark:text-white">
+                      {t('visionTitle')}
+                    </h3>
+                  </div>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                    {t('visionText')}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-9">
+              <div className="mt-7">
                 <Link
                   href="/about"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#00529C] text-white text-sm font-semibold hover:bg-[#003A70] dark:bg-[#00AEEF] dark:text-[#071525] dark:hover:bg-[#33c0f3] transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-2.5 bg-[#00529C] text-white text-sm font-semibold hover:bg-[#003A70] dark:bg-[#00AEEF] dark:text-[#071525] dark:hover:bg-[#33c0f3] transition-colors whitespace-nowrap"
                 >
                   <span>{t('readMore')}</span>
                   <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -99,86 +144,200 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 3. SIX COMPANY SLIDER */}
-      <CompanySlider />
-
-      {/* 4. OUR PROJECTS */}
-      <section className="py-20 lg:py-28 bg-white dark:bg-[#071525] transition-colors">
+      {/* SECTION 3: OUR COMPANIES (3 Direct Companies + 3 Global Enterprise Units) */}
+      <section
+        id="our-companies"
+        className="scroll-mt-[106px] py-16 lg:py-20 bg-[#F4F6F9] dark:bg-[#0D223B] border-y border-slate-200/80 dark:border-white/10 transition-colors"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-3">
+              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2">
+                {t('navCompanies')}
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
+                {t('directCompaniesTitle')}
+              </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                {t('sliderSubtitle')}
+              </p>
+            </div>
+            <Link
+              href="/companies"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>{t('viewAllCompanies')}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
+
+          {/* 3 Compact Direct Company Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {DIRECT_COMPANIES.map((company, idx) => (
+              <Reveal key={company.slug} delayMs={idx * 60}>
+                <article className="group h-full flex flex-col bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,82,156,0.1)] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
+                  <a
+                    href={`/companies/${company.slug}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block aspect-[16/10] overflow-hidden bg-[#00529C]"
+                  >
+                    <ResilientImage
+                      src={company.coverImage}
+                      alt={pick(company.name)}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                    />
+                  </a>
+                  <div className="p-5 flex flex-col flex-1">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#00AEEF] mb-1.5">
+                      0{idx + 1} · {company.badgeCode}
+                    </p>
+                    <h3 className="font-display text-xl font-semibold text-[#00529C] dark:text-white leading-snug">
+                      <a
+                        href={`/companies/${company.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="hover:text-[#ED1C24] dark:hover:text-[#00AEEF] transition-colors"
+                      >
+                        {pick(company.name)}
+                      </a>
+                    </h3>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2 line-clamp-3 flex-1">
+                      {pick(company.summary)}
+                    </p>
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10 flex items-center justify-between gap-2">
+                      <a
+                        href={`/companies/${company.slug}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF] group-hover:text-[#ED1C24] transition-colors"
+                      >
+                        <span>{t('learnMore')}</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </a>
+                      {company.subdomainTarget && (
+                        <span className="text-[11px] text-slate-400 truncate max-w-[140px]">
+                          {company.subdomainTarget}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+
+          {/* 3 Business Units Under Tsemex Global Enterprise Plc */}
+          <div className="mt-8 pt-7 border-t border-slate-200 dark:border-white/10">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#00529C] dark:text-[#00AEEF] mb-4">
+              {t('businessUnitsLabel')}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {GLOBAL_ENTERPRISE_UNITS.map((unit) => (
+                <Link
+                  key={unit.slug}
+                  href={`/companies/${unit.slug}`}
+                  className="group p-4 bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 hover:border-[#00529C] dark:hover:border-[#00AEEF] transition-colors flex items-start justify-between gap-3"
+                >
+                  <div className="min-w-0">
+                    <h4 className="font-display text-lg font-semibold text-[#0B1F35] dark:text-white group-hover:text-[#00529C] dark:group-hover:text-[#00AEEF] transition-colors truncate">
+                      {pick(unit.name)}
+                    </h4>
+                    <p className="text-xs text-slate-600 dark:text-slate-300 mt-1 line-clamp-2">
+                      {pick(unit.sector)}
+                    </p>
+                  </div>
+                  <ArrowRight
+                    className="w-4 h-4 text-[#ED1C24] shrink-0 mt-1 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* SECTION 4: OUR PROJECTS (Compact 3-Column Grid) */}
+      <section
+        id="our-projects"
+        className="scroll-mt-[106px] py-16 lg:py-20 bg-white dark:bg-[#071525] transition-colors"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-9">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2">
                 {t('projectsEyebrow')}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold leading-[1.12] text-[#00529C] dark:text-white">
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
                 {t('projectsTitle')}
               </h2>
             </div>
 
-            <div
-              role="tablist"
-              aria-label="Filter projects"
-              className="inline-flex items-center gap-1 p-1 bg-[#F4F6F9] dark:bg-[#0D223B] self-start md:self-auto"
-            >
-              {[
-                { key: 'all', label: t('filterAll') },
-                { key: 'completed', label: t('filterCompleted') },
-                { key: 'ongoing', label: t('filterOngoing') },
-              ].map((tab) => (
-                <button
-                  key={tab.key}
-                  type="button"
-                  role="tab"
-                  aria-selected={projectFilter === tab.key}
-                  onClick={() => setProjectFilter(tab.key as 'all' | 'completed' | 'ongoing')}
-                  className={`px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                    projectFilter === tab.key
-                      ? 'bg-[#00529C] text-white'
-                      : 'text-slate-600 dark:text-slate-300 hover:text-[#00529C] dark:hover:text-white'
-                  }`}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            <div className="flex flex-wrap items-center gap-4">
+              <div
+                role="tablist"
+                aria-label="Filter projects"
+                className="inline-flex items-center gap-1 p-1 bg-[#F4F6F9] dark:bg-[#0D223B]"
+              >
+                {[
+                  { key: 'all', label: t('filterAll') },
+                  { key: 'completed', label: t('filterCompleted') },
+                  { key: 'ongoing', label: t('filterOngoing') },
+                ].map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={projectFilter === tab.key}
+                    onClick={() => setProjectFilter(tab.key as 'all' | 'completed' | 'ongoing')}
+                    className={`px-3.5 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                      projectFilter === tab.key
+                        ? 'bg-[#00529C] text-white'
+                        : 'text-slate-600 dark:text-slate-300 hover:text-[#00529C] dark:hover:text-white'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProjects.map((project, idx) => (
-              <Reveal key={project.slug} delayMs={idx * 70}>
-                <article className="group h-full flex flex-col border border-slate-200 dark:border-white/10 bg-white dark:bg-[#112A48] overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_36px_rgba(0,82,156,0.1)] dark:hover:shadow-[0_16px_36px_rgba(0,0,0,0.35)]">
+              <Reveal key={project.slug} delayMs={idx * 45}>
+                <article className="group h-full flex flex-col border border-slate-200 dark:border-white/10 bg-white dark:bg-[#112A48] overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,82,156,0.1)] dark:hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)]">
                   <Link href={`/projects/${project.slug}`} className="block aspect-[16/10] overflow-hidden bg-[#00529C]">
                     <ResilientImage
                       src={project.coverImage}
                       alt={pick(project.title)}
                       variant={project.visualVariant}
                       label={pick(project.companyName)}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                     />
                   </Link>
-                  <div className="p-7 flex flex-col flex-1">
-                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mb-3">
+                  <div className="p-5 flex flex-col flex-1">
+                    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] text-slate-500 dark:text-slate-400 mb-2">
                       <span className="font-semibold text-[#00AEEF]">{pick(project.category)}</span>
                       <span aria-hidden="true">·</span>
                       <span className="capitalize font-semibold text-[#ED1C24]">{project.status}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{pick(project.companyName)}</span>
                     </div>
-                    <h3 className="font-display text-2xl font-semibold text-[#0B1F35] dark:text-white leading-snug">
+                    <h3 className="font-display text-lg font-semibold text-[#0B1F35] dark:text-white leading-snug line-clamp-2">
                       <Link href={`/projects/${project.slug}`} className="hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors">
                         {pick(project.title)}
                       </Link>
                     </h3>
-                    <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mt-3 flex-1">
+                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mt-2 line-clamp-2 flex-1">
                       {pick(project.summary)}
                     </p>
-                    <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
+                    <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10">
                       <Link
                         href={`/projects/${project.slug}`}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] group-hover:text-[#ED1C24] transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF] group-hover:text-[#ED1C24] transition-colors"
                       >
                         <span>{t('viewProject')}</span>
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                        <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>
@@ -187,28 +346,40 @@ export function HomePage() {
             ))}
           </div>
 
-          <div className="mt-10 flex flex-wrap items-center justify-end gap-6 pt-8 border-t border-slate-200 dark:border-white/10">
-            <Link href="/projects/completed" className="text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors">
-              {t('completedProjectsLink')}
-            </Link>
-            <Link href="/projects/ongoing" className="text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors">
-              {t('ongoingProjectsLink')}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-slate-200 dark:border-white/10">
+            <div className="flex items-center gap-5 text-xs font-semibold">
+              <Link href="/projects/completed" className="text-slate-600 dark:text-slate-300 hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors">
+                {t('completedProjectsLink')}
+              </Link>
+              <Link href="/projects/ongoing" className="text-slate-600 dark:text-slate-300 hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors">
+                {t('ongoingProjectsLink')}
+              </Link>
+            </div>
+            <Link
+              href="/projects"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#00529C] text-white text-xs font-semibold hover:bg-[#003A70] transition-colors whitespace-nowrap"
+            >
+              <span>{t('viewAllProjects')}</span>
+              <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-      {/* 5A. OUR CLIENTS (Independent Logo Slider) */}
-      <section className="py-20 bg-[#F4F6F9] dark:bg-[#0D223B] border-t border-slate-200/80 dark:border-white/10 transition-colors">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* SECTION 5: OUR CLIENTS (Independent Logo Slider) */}
+      <section
+        id="our-clients"
+        className="scroll-mt-[106px] py-16 bg-[#F4F6F9] dark:bg-[#0D223B] border-t border-slate-200/80 dark:border-white/10 transition-colors"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2.5">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2">
               {t('ourClientsEyebrow')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
               {t('ourClientsTitle')}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               {t('ourClientsSubtitle')}
             </p>
           </div>
@@ -230,17 +401,20 @@ export function HomePage() {
         />
       </section>
 
-      {/* 5B. OUR PARTNERS (Independent Logo Slider) */}
-      <section className="py-20 bg-white dark:bg-[#071525] border-y border-slate-200/80 dark:border-white/10 transition-colors">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      {/* SECTION 6: OUR PARTNERS (Independent Logo Slider) */}
+      <section
+        id="our-partners"
+        className="scroll-mt-[106px] py-16 bg-white dark:bg-[#071525] border-y border-slate-200/80 dark:border-white/10 transition-colors"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2.5">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2">
               {t('ourPartnersEyebrow')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
               {t('ourPartnersTitle')}
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
               {t('ourPartnersSubtitle')}
             </p>
           </div>
@@ -260,200 +434,291 @@ export function HomePage() {
           speedPxPerSec={32}
           edgeFade="white"
         />
-
-        <div className="max-w-7xl mx-auto px-6 lg:px-10 mt-6">
-          <p className="text-xs text-slate-500 dark:text-slate-400">{t('partnersNote')}</p>
-        </div>
       </section>
 
-      {/* 6. LATEST NEWS */}
-      <section className="py-20 lg:py-28 bg-white dark:bg-[#071525] transition-colors">
+      {/* SECTION 7: OUR TEAM (Compact 4-Column Grid) */}
+      <section
+        id="our-team"
+        className="scroll-mt-[106px] py-16 lg:py-20 bg-[#F4F6F9] dark:bg-[#0D223B] border-b border-slate-200/80 dark:border-white/10 transition-colors"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-3">
-                {t('newsEyebrow')}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2">
+                {t('ourTeamEyebrow')}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-semibold text-[#00529C] dark:text-white">
-                {t('newsTitle')}
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
+                {t('ourTeamTitle')}
               </h2>
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                {t('ourTeamSubtitle')}
+              </p>
             </div>
-            <Link href="/news" className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors">
-              <span>{t('newsAll')}</span>
+            <Link
+              href="/team"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>{t('viewAllTeam')}</span>
               <ArrowRight className="w-4 h-4" aria-hidden="true" />
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <Reveal className="lg:col-span-7">
-              <article className="group flex flex-col">
-                <Link href={`/news/${leadArticle.slug}`} className="block aspect-[16/10] overflow-hidden bg-[#00529C]">
-                  <ResilientImage
-                    src={leadArticle.coverImage}
-                    alt={pick(leadArticle.title)}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
-                  />
-                </Link>
-                <div className="mt-6">
-                  <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-3">
-                    <span className="font-semibold text-[#ED1C24]">{leadArticle.category}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{pick(leadArticle.dateLabel)}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{leadArticle.readTime}</span>
-                  </div>
-                  <h3 className="font-display text-2xl sm:text-3xl font-semibold text-[#0B1F35] dark:text-white leading-tight">
-                    <Link href={`/news/${leadArticle.slug}`} className="hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors">
-                      {pick(leadArticle.title)}
-                    </Link>
-                  </h3>
-                  <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mt-3 max-w-2xl">
-                    {pick(leadArticle.excerpt)}
-                  </p>
-                  <Link
-                    href={`/news/${leadArticle.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] mt-5 group-hover:text-[#ED1C24] transition-colors"
-                  >
-                    <span>{t('readArticle')}</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </Link>
-                </div>
-              </article>
-            </Reveal>
-
-            <div className="lg:col-span-5 divide-y divide-slate-200 dark:divide-white/10 border-t border-slate-200 dark:border-white/10 lg:border-t-0">
-              {secondaryArticles.map((article, idx) => (
-                <Reveal key={article.slug} delayMs={idx * 70}>
-                  <article className="group py-6 first:lg:pt-0 flex gap-5">
-                    <Link href={`/news/${article.slug}`} className="w-28 h-24 shrink-0 overflow-hidden bg-[#F4F6F9] hidden sm:block">
-                      <ResilientImage
-                        src={article.coverImage}
-                        alt={pick(article.title)}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.06]"
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {featuredTeam.map((member, idx) => (
+              <Reveal key={member.id} delayMs={idx * 55}>
+                <article className="group h-full bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 overflow-hidden flex flex-col transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_24px_rgba(0,82,156,0.1)]">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-gradient-to-br from-[#00529C] via-[#003A70] to-[#071525] flex items-center justify-center">
+                    {member.photoUrl ? (
+                      <img
+                        src={member.photoUrl}
+                        alt={pick(member.name)}
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                       />
-                    </Link>
-                    <div className="flex flex-col justify-center">
-                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
-                        <span className="font-semibold text-[#00AEEF]">{article.category}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{article.readTime}</span>
+                    ) : (
+                      <div className="text-center px-3">
+                        <div className="w-14 h-14 mx-auto rounded-full bg-white/10 border border-[#00AEEF]/50 flex items-center justify-center mb-2.5">
+                          <User className="w-7 h-7 text-[#00AEEF]" strokeWidth={1.5} aria-hidden="true" />
+                        </div>
+                        <span className="font-mono text-xs font-bold tracking-[0.18em] text-[#F8EF22]">
+                          {member.monogram}
+                        </span>
                       </div>
-                      <h3 className="font-display text-xl font-semibold text-[#0B1F35] dark:text-white leading-snug">
-                        <Link href={`/news/${article.slug}`} className="hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors">
-                          {pick(article.title)}
-                        </Link>
-                      </h3>
-                    </div>
-                  </article>
-                </Reveal>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. CAREERS */}
-      <section className="py-20 lg:py-24 bg-[#F4F6F9] dark:bg-[#0D223B] border-t border-slate-200/80 dark:border-white/10 transition-colors">
-        <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <Reveal className="lg:col-span-5">
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-3">
-                {t('careersEyebrow')}
-              </p>
-              <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.12] text-[#00529C] dark:text-white">
-                {t('careersTitle')}
-              </h2>
-              <div className="w-12 h-[3px] bg-[#00AEEF] my-6" />
-              <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                {t('careersSubtitle')}
-              </p>
-              <div className="mt-8">
-                <Link
-                  href="/careers"
-                  className="inline-flex items-center gap-2.5 px-6 py-3 bg-[#00529C] text-white text-sm font-semibold hover:bg-[#003A70] transition-colors whitespace-nowrap"
-                >
-                  <Briefcase className="w-4 h-4 text-[#F8EF22]" aria-hidden="true" />
-                  <span>{t('exploreVacancies')}</span>
-                </Link>
-              </div>
-            </Reveal>
-
-            <div className="lg:col-span-7 bg-white dark:bg-[#112A48] border border-slate-200 dark:border-white/10 divide-y divide-slate-200 dark:divide-white/10">
-              {featuredVacancies.map((role) => (
-                <div
-                  key={role.slug}
-                  className="p-6 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#F4F6F9]/70 dark:hover:bg-[#0D223B]/60 transition-colors"
-                >
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1.5">
-                      <span className="font-semibold text-[#00AEEF]">{pick(role.companyName)}</span>
-                      <span aria-hidden="true">·</span>
-                      <span>{pick(role.department)}</span>
-                    </div>
-                    <h3 className="font-display text-xl sm:text-2xl font-semibold text-[#0B1F35] dark:text-white">
-                      {pick(role.title)}
-                    </h3>
+                    )}
                   </div>
-                  <Link
-                    href={`/careers/${role.slug}/apply`}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#ED1C24] text-white text-xs font-semibold hover:bg-[#C8141B] transition-colors whitespace-nowrap shrink-0 self-start sm:self-center"
-                  >
-                    <span>{t('applyNow')}</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </Link>
-                </div>
-              ))}
-            </div>
+                  <div className="p-4 flex flex-col flex-1">
+                    <p className="text-[11px] font-semibold text-[#00AEEF] truncate">
+                      {pick(member.entityName)}
+                    </p>
+                    <h3 className="font-display text-base sm:text-lg font-semibold text-[#0B1F35] dark:text-white leading-snug mt-0.5 line-clamp-2">
+                      {pick(member.name)}
+                    </h3>
+                    <p className="text-xs font-medium text-[#ED1C24] mt-1 line-clamp-1 flex-1">
+                      {pick(member.roleTitle)}
+                    </p>
+                    <div className="mt-3 pt-2.5 border-t border-slate-100 dark:border-white/10 flex items-center gap-2">
+                      {member.linkedin && (
+                        <a
+                          href={member.linkedin}
+                          onClick={(e) => member.linkedin === '#linkedin' && e.preventDefault()}
+                          aria-label="LinkedIn"
+                          className="w-7 h-7 border border-slate-200 dark:border-white/20 flex items-center justify-center text-[#00529C] dark:text-slate-200 hover:bg-[#00529C] hover:text-white hover:border-[#00529C] transition-colors"
+                        >
+                          <Linkedin className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                      {member.email && (
+                        <a
+                          href={`mailto:${member.email}`}
+                          aria-label="Email"
+                          className="w-7 h-7 border border-slate-200 dark:border-white/20 flex items-center justify-center text-[#00529C] dark:text-slate-200 hover:bg-[#ED1C24] hover:text-white hover:border-[#ED1C24] transition-colors"
+                        >
+                          <Mail className="w-3.5 h-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 8. CONTACT CTA */}
-      <section className="py-20 lg:py-24 bg-[#00529C] dark:bg-[#050F1C] text-white">
+      {/* SECTION 8: TESTIMONIALS (Compact Image-Based Gallery + Lightbox) */}
+      <section
+        id="testimonials"
+        className="scroll-mt-[106px] py-16 lg:py-20 bg-white dark:bg-[#071525] transition-colors"
+      >
         <div className="max-w-7xl mx-auto px-6 lg:px-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#F8EF22] mb-4">
-                {t('contactEyebrow')}
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-9">
+            <div className="max-w-2xl">
+              <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2">
+                {t('testimonialsEyebrow')}
               </p>
-              <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-semibold leading-[1.1] text-white">
-                {t('contactTitle')}
+              <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
+                {t('testimonialsTitle')}
               </h2>
-              <p className="text-base text-white/85 leading-relaxed mt-5 max-w-xl">
-                {t('contactSubtitle')}
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                {t('testimonialsSubtitle')}
               </p>
-              <div className="mt-9">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#ED1C24] text-white text-sm font-semibold hover:bg-[#C8141B] transition-colors whitespace-nowrap"
-                >
-                  <span>{t('contactButton')}</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </Link>
-              </div>
             </div>
+            <Link
+              href="/testimonials"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors whitespace-nowrap shrink-0"
+            >
+              <span>{t('viewAllTestimonials')}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </Link>
+          </div>
 
-            <div className="lg:col-span-5 bg-white/10 dark:bg-[#0D223B] border border-white/15 p-8 space-y-5">
-              <h3 className="text-xs font-semibold tracking-[0.14em] uppercase text-[#00AEEF]">
-                {t('directInquiries')}
-              </h3>
-              <div className="space-y-4 text-sm text-white/90">
+          <TestimonialGallery compact />
+        </div>
+      </section>
+
+      {/* SECTION 9: CONTACT US (Info + Interactive Form) */}
+      <section
+        id="contact-us"
+        className="scroll-mt-[106px] py-16 lg:py-20 bg-[#00529C] dark:bg-[#050F1C] text-white"
+      >
+        <div className="max-w-7xl mx-auto px-6 lg:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            {/* Contact Details Column */}
+            <div className="lg:col-span-5 space-y-6">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#F8EF22] mb-2.5">
+                  {t('contactEyebrow')}
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-[1.1] text-white">
+                  {t('contactTitle')}
+                </h2>
+                <p className="text-sm text-white/85 leading-relaxed mt-3 max-w-md">
+                  {t('contactSubtitle')}
+                </p>
+              </div>
+
+              <div className="space-y-4 pt-4 border-t border-white/15 text-sm text-white/90">
                 <p className="flex items-start gap-3">
                   <MapPin className="w-4 h-4 text-[#F8EF22] shrink-0 mt-0.5" aria-hidden="true" />
                   <span>{pick(SITE_CONTACT.addressFull)}</span>
                 </p>
                 <p className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-[#00AEEF] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span className="tabular-nums">{SITE_CONTACT.phonesAll.join(' / ')}</span>
+                  <span className="tabular-nums flex flex-col gap-1">
+                    {SITE_CONTACT.phonesAll.map((num) => (
+                      <a key={num} href={`tel:${num.replace(/\s+/g, '')}`} className="hover:text-[#F8EF22] transition-colors">
+                        {num}
+                      </a>
+                    ))}
+                  </span>
                 </p>
                 <p className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-[#ED1C24] shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{SITE_CONTACT.email}</span>
+                  <a href={`mailto:${SITE_CONTACT.email}`} className="hover:text-[#F8EF22] transition-colors">
+                    {SITE_CONTACT.email}
+                  </a>
+                </p>
+                <p className="flex items-start gap-3">
+                  <Clock className="w-4 h-4 text-[#00AEEF] shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{pick(SITE_CONTACT.hours)}</span>
                 </p>
               </div>
-              <p className="pt-4 border-t border-white/15 text-xs text-white/70">
-                {pick(SITE_CONTACT.hours)}
-              </p>
+
+              <div className="flex items-center gap-3 pt-2">
+                <a
+                  href="https://www.tsemex.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Official Tsemex website"
+                  className="w-9 h-9 border border-white/25 flex items-center justify-center text-white/90 hover:border-[#F8EF22] hover:text-[#F8EF22] transition-colors"
+                >
+                  <Globe className="w-4 h-4" />
+                </a>
+                <a
+                  href="#linkedin"
+                  onClick={(e) => e.preventDefault()}
+                  aria-label="LinkedIn"
+                  className="w-9 h-9 border border-white/25 flex items-center justify-center text-white/90 hover:border-[#00AEEF] hover:text-[#00AEEF] transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+              </div>
+            </div>
+
+            {/* Interactive Contact Form Column */}
+            <div className="lg:col-span-7">
+              {contactSubmitted ? (
+                <div className="p-8 sm:p-10 bg-white dark:bg-[#0D223B] text-[#0B1F35] dark:text-white border-t-4 border-[#00AEEF] text-center">
+                  <CheckCircle2 className="w-10 h-10 text-[#00AEEF] mx-auto mb-3" />
+                  <h3 className="font-display text-2xl font-semibold text-[#00529C] dark:text-white">
+                    {t('contactFormSuccess')}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mt-2 max-w-md mx-auto">
+                    {contactName}, your inquiry passed validation.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setContactSubmitted(false);
+                      setContactName('');
+                      setContactEmail('');
+                      setContactPhone('');
+                      setContactMessage('');
+                    }}
+                    className="mt-6 px-6 py-2.5 bg-[#00529C] text-white text-xs font-semibold hover:bg-[#003A70] cursor-pointer"
+                  >
+                    {t('contactSendAnother')}
+                  </button>
+                </div>
+              ) : (
+                <form
+                  onSubmit={handleContactSubmit}
+                  className="bg-white dark:bg-[#0D223B] text-[#0B1F35] dark:text-slate-100 p-6 sm:p-8 border-t-4 border-[#ED1C24] space-y-4"
+                >
+                  {contactError && (
+                    <div
+                      role="alert"
+                      className="p-3 bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800 text-xs text-red-700 dark:text-red-200"
+                    >
+                      {contactError}
+                    </div>
+                  )}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="text"
+                      placeholder={t('fullNamePlaceholder')}
+                      value={contactName}
+                      onChange={(e) => setContactName(e.target.value)}
+                      required
+                      className="w-full px-3.5 py-2.5 bg-[#F4F6F9] dark:bg-[#112A48] border border-slate-300 dark:border-white/20 text-sm focus:outline-none focus:border-[#00529C] dark:focus:border-[#00AEEF]"
+                    />
+                    <input
+                      type="email"
+                      placeholder={t('emailPlaceholder')}
+                      value={contactEmail}
+                      onChange={(e) => setContactEmail(e.target.value)}
+                      required
+                      className="w-full px-3.5 py-2.5 bg-[#F4F6F9] dark:bg-[#112A48] border border-slate-300 dark:border-white/20 text-sm focus:outline-none focus:border-[#00529C] dark:focus:border-[#00AEEF]"
+                    />
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <input
+                      type="tel"
+                      placeholder={t('phonePlaceholder')}
+                      value={contactPhone}
+                      onChange={(e) => setContactPhone(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-[#F4F6F9] dark:bg-[#112A48] border border-slate-300 dark:border-white/20 text-sm focus:outline-none focus:border-[#00529C] dark:focus:border-[#00AEEF]"
+                    />
+                    <select
+                      aria-label="Target company"
+                      value={contactTarget}
+                      onChange={(e) => setContactTarget(e.target.value)}
+                      className="w-full px-3.5 py-2.5 bg-[#F4F6F9] dark:bg-[#112A48] border border-slate-300 dark:border-white/20 text-sm focus:outline-none focus:border-[#00529C] dark:focus:border-[#00AEEF]"
+                    >
+                      <option value="group">Tsemex Business Group</option>
+                      {COMPANIES.map((c) => (
+                        <option key={c.slug} value={c.slug}>
+                          {pick(c.name)}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <textarea
+                    rows={4}
+                    placeholder={t('messagePlaceholder')}
+                    value={contactMessage}
+                    onChange={(e) => setContactMessage(e.target.value)}
+                    required
+                    className="w-full px-3.5 py-2.5 bg-[#F4F6F9] dark:bg-[#112A48] border border-slate-300 dark:border-white/20 text-sm focus:outline-none focus:border-[#00529C] dark:focus:border-[#00AEEF]"
+                  />
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-7 py-3 bg-[#ED1C24] text-white text-sm font-semibold hover:bg-[#C8141B] transition-colors cursor-pointer"
+                  >
+                    <span>{t('contactButton')}</span>
+                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </form>
+              )}
             </div>
           </div>
         </div>

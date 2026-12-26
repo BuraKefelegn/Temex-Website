@@ -82,37 +82,37 @@ export function ProjectsPage({ mode }: ProjectsPageProps) {
               </button>
             </div>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {visibleProjects.map((project, idx) => (
-                <Reveal key={project.slug} delayMs={idx * 60}>
-                  <article className="group h-full border border-slate-200 dark:border-white/10 bg-white dark:bg-[#112A48] overflow-hidden flex flex-col transition-all hover:-translate-y-1 hover:shadow-lg">
-                    <Link href={`/projects/${project.slug}`} className="block aspect-[4/3] overflow-hidden bg-[#00529C]">
+                <Reveal key={project.slug} delayMs={idx * 45}>
+                  <article className="group h-full border border-slate-200 dark:border-white/10 bg-white dark:bg-[#112A48] overflow-hidden flex flex-col transition-all hover:-translate-y-0.5 hover:shadow-md">
+                    <Link href={`/projects/${project.slug}`} className="block aspect-[16/10] overflow-hidden bg-[#00529C]">
                       <ResilientImage
                         src={project.coverImage}
                         alt={pick(project.title)}
                         variant={project.visualVariant}
                         label={pick(project.companyName)}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.05]"
+                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                       />
                     </Link>
-                    <div className="p-7 flex flex-col flex-1">
-                      <div className="flex flex-wrap items-center gap-x-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
+                    <div className="p-5 flex flex-col flex-1">
+                      <div className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500 dark:text-slate-400 mb-1.5">
                         <span className="font-semibold text-[#00AEEF]">{pick(project.category)}</span>
                         <span>·</span>
                         <span className="capitalize font-semibold text-[#ED1C24]">{project.status}</span>
                       </div>
-                      <h2 className="font-display text-2xl font-semibold text-[#0B1F35] dark:text-white leading-snug">
+                      <h2 className="font-display text-lg font-semibold text-[#0B1F35] dark:text-white leading-snug line-clamp-2">
                         <Link href={`/projects/${project.slug}`} className="hover:text-[#00529C] dark:hover:text-[#00AEEF]">
                           {pick(project.title)}
                         </Link>
                       </h2>
-                      <p className="text-sm text-slate-600 dark:text-slate-300 mt-3 leading-relaxed flex-1">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed line-clamp-3 flex-1">
                         {pick(project.summary)}
                       </p>
-                      <div className="mt-6 pt-4 border-t border-slate-200 dark:border-white/10">
-                        <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] group-hover:text-[#ED1C24]">
+                      <div className="mt-4 pt-3 border-t border-slate-100 dark:border-white/10">
+                        <Link href={`/projects/${project.slug}`} className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF] group-hover:text-[#ED1C24]">
                           <span>{t('viewProject')}</span>
-                          <ArrowRight className="w-4 h-4" />
+                          <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>

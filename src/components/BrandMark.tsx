@@ -1,3 +1,5 @@
+'use client';
+
 import { BRAND_CONFIG } from '../data/siteData';
 
 interface BrandMarkProps {

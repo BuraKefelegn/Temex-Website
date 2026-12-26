@@ -1,5 +1,7 @@
+'use client';
+
 import { ChevronRight } from 'lucide-react';
-import { Link } from '../router';
+import Link from 'next/link';
 import { ResilientImage } from './ResilientImage';
 
 interface BreadcrumbItem {
@@ -49,7 +51,7 @@ export function PageHero({
             <span key={`${crumb.label}-${idx}`} className="inline-flex items-center gap-1.5">
               {idx > 0 && <ChevronRight className="w-3.5 h-3.5 text-[#00AEEF]" aria-hidden="true" />}
               {crumb.to ? (
-                <Link to={crumb.to} className="hover:text-[#F8EF22] transition-colors">
+                <Link href={crumb.to} className="hover:text-[#F8EF22] transition-colors">
                   {crumb.label}
                 </Link>
               ) : (

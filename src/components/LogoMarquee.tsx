@@ -1,3 +1,5 @@
+'use client';
+
 import { PARTNERS } from '../data/siteData';
 
 export function LogoMarquee() {

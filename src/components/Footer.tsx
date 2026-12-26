@@ -1,7 +1,9 @@
+'use client';
+
 import { Globe, Linkedin, Mail, MapPin, Phone, Share2 } from 'lucide-react';
 import { COMPANIES, SITE_CONTACT } from '../data/siteData';
 import { useLanguage } from '../context/LanguageContext';
-import { Link } from '../router';
+import Link from 'next/link';
 import { BrandMark } from './BrandMark';
 
 export function Footer() {
@@ -14,7 +16,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10">
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-5">
-            <Link to="/" aria-label="Tsemex Business Group Home">
+            <Link href="/" aria-label="Tsemex Business Group Home">
               <BrandMark tone="light" />
             </Link>
             <p className="text-sm text-slate-300 leading-relaxed max-w-sm">
@@ -58,14 +60,14 @@ export function Footer() {
               {t('quickLinks')}
             </h3>
             <ul className="space-y-2.5 text-sm text-slate-300">
-              <li><Link to="/about" className="hover:text-white transition-colors">{t('navAbout')}</Link></li>
-              <li><Link to="/team" className="hover:text-white transition-colors">{t('navTeam')}</Link></li>
-              <li><Link to="/testimonials" className="hover:text-white transition-colors">{t('navTestimonials')}</Link></li>
-              <li><Link to="/projects/completed" className="hover:text-white transition-colors">{t('navCompleted')}</Link></li>
-              <li><Link to="/projects/ongoing" className="hover:text-white transition-colors">{t('navOngoing')}</Link></li>
-              <li><Link to="/clients" className="hover:text-white transition-colors">{t('navClients')}</Link></li>
-              <li><Link to="/news" className="hover:text-white transition-colors">{t('navNews')}</Link></li>
-              <li><Link to="/careers" className="hover:text-white transition-colors">{t('navCareers')}</Link></li>
+              <li><Link href="/about" className="hover:text-white transition-colors">{t('navAbout')}</Link></li>
+              <li><Link href="/team" className="hover:text-white transition-colors">{t('navTeam')}</Link></li>
+              <li><Link href="/testimonials" className="hover:text-white transition-colors">{t('navTestimonials')}</Link></li>
+              <li><Link href="/projects/completed" className="hover:text-white transition-colors">{t('navCompleted')}</Link></li>
+              <li><Link href="/projects/ongoing" className="hover:text-white transition-colors">{t('navOngoing')}</Link></li>
+              <li><Link href="/clients" className="hover:text-white transition-colors">{t('navClients')}</Link></li>
+              <li><Link href="/news" className="hover:text-white transition-colors">{t('navNews')}</Link></li>
+              <li><Link href="/careers" className="hover:text-white transition-colors">{t('navCareers')}</Link></li>
             </ul>
           </div>
 
@@ -88,7 +90,7 @@ export function Footer() {
                     </a>
                   ) : (
                     <Link
-                      to={`/companies/${company.slug}`}
+                      href={`/companies/${company.slug}`}
                       className="hover:text-white transition-colors inline-flex items-baseline gap-2"
                     >
                       <span className="text-[#00AEEF] text-xs" aria-hidden="true">—</span>
@@ -133,9 +135,9 @@ export function Footer() {
         <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
           <p>© {year} {t('copyright')}</p>
           <div className="flex items-center gap-6">
-            <Link to="/contact" className="hover:text-white transition-colors">{t('navContact')}</Link>
-            <Link to="/careers" className="hover:text-white transition-colors">{t('navCareers')}</Link>
-            <Link to="/admin" className="hover:text-[#00AEEF] transition-colors">{t('adminPortal')}</Link>
+            <Link href="/contact" className="hover:text-white transition-colors">{t('navContact')}</Link>
+            <Link href="/careers" className="hover:text-white transition-colors">{t('navCareers')}</Link>
+            <Link href="/admin" className="hover:text-[#00AEEF] transition-colors">{t('adminPortal')}</Link>
           </div>
         </div>
       </div>

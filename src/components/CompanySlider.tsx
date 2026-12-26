@@ -1,8 +1,10 @@
+'use client';
+
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
 import { COMPANIES } from '../data/siteData';
 import { useLanguage } from '../context/LanguageContext';
-import { Link } from '../router';
+import Link from 'next/link';
 import { ResilientImage } from './ResilientImage';
 
 export function CompanySlider() {
@@ -150,7 +152,7 @@ export function CompanySlider() {
                     </p>
                     <div className="mt-6 pt-4 border-t border-slate-200/80 dark:border-white/10">
                       <Link
-                        to={`/companies/${company.slug}`}
+                        href={`/companies/${company.slug}`}
                         className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] group-hover:text-[#ED1C24] dark:group-hover:text-[#F8EF22] transition-colors whitespace-nowrap"
                       >
                         <span>{t('learnMore')}</span>
@@ -188,7 +190,7 @@ export function CompanySlider() {
           </div>
 
           <Link
-            to="/companies"
+            href="/companies"
             className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors whitespace-nowrap"
           >
             <span>{t('viewAllCompanies')}</span>

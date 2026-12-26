@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
@@ -15,11 +17,12 @@ import {
 import { DIRECT_COMPANIES, SITE_CONTACT } from '../data/siteData';
 import { useLanguage } from '../context/LanguageContext';
 import { useTheme } from '../context/ThemeContext';
-import { Link, useRouter } from '../router';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { BrandMark } from './BrandMark';
 
 export function Navbar() {
-  const { pathname } = useRouter();
+  const pathname = usePathname() || '/';
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, t, pick } = useLanguage();
 
@@ -120,13 +123,13 @@ export function Navbar() {
       {/* Main Navigation Header */}
       <header className="bg-white/98 dark:bg-[#0B1F35]/98 backdrop-blur-sm border-b border-slate-200 dark:border-white/10 shadow-[0_2px_16px_rgba(0,82,156,0.06)] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 lg:h-[70px] flex items-center justify-between gap-4">
-          <Link to="/" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF]" aria-label="Tsemex Business Group Home">
+          <Link href="/" className="shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00AEEF]" aria-label="Tsemex Business Group Home">
             <BrandMark tone="dark" />
           </Link>
 
           {/* Desktop Navigation */}
           <nav aria-label="Main Navigation" className="hidden xl:flex items-center gap-5 2xl:gap-6">
-            <Link to="/" data-active={pathname === '/'} className={linkClass}>
+            <Link href="/" data-active={pathname === '/'} className={linkClass}>
               {t('navHome')}
             </Link>
 
@@ -152,7 +155,7 @@ export function Navbar() {
                     {aboutLinks.map((item) => (
                       <Link
                         key={item.to}
-                        to={item.to}
+                        href={item.to}
                         onClick={() => setOpenDropdown(null)}
                         className="block px-4 py-2.5 text-[13px] text-[#0B1F35] dark:text-slate-100 hover:bg-[#F4F6F9] dark:hover:bg-[#112A48] hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors whitespace-nowrap"
                       >
@@ -238,7 +241,7 @@ export function Navbar() {
                     {projectLinks.map((item) => (
                       <Link
                         key={item.to}
-                        to={item.to}
+                        href={item.to}
                         onClick={() => setOpenDropdown(null)}
                         className="block px-4 py-2.5 text-[13px] text-[#0B1F35] dark:text-slate-100 hover:bg-[#F4F6F9] dark:hover:bg-[#112A48] hover:text-[#00529C] dark:hover:text-[#00AEEF] transition-colors whitespace-nowrap"
                       >
@@ -250,15 +253,15 @@ export function Navbar() {
               )}
             </div>
 
-            <Link to="/clients" data-active={pathname.startsWith('/clients')} className={linkClass}>
+            <Link href="/clients" data-active={pathname.startsWith('/clients')} className={linkClass}>
               {t('navClients')}
             </Link>
 
-            <Link to="/news" data-active={pathname.startsWith('/news')} className={linkClass}>
+            <Link href="/news" data-active={pathname.startsWith('/news')} className={linkClass}>
               {t('navNews')}
             </Link>
 
-            <Link to="/careers" data-active={pathname.startsWith('/careers')} className={linkClass}>
+            <Link href="/careers" data-active={pathname.startsWith('/careers')} className={linkClass}>
               {t('navCareers')}
             </Link>
           </nav>
@@ -326,7 +329,7 @@ export function Navbar() {
             </button>
 
             <Link
-              to="/contact"
+              href="/contact"
               className="hidden sm:inline-flex items-center px-4 py-2 bg-[#ED1C24] text-white text-[13px] font-semibold hover:bg-[#C8141B] transition-colors whitespace-nowrap shrink-0"
             >
               {t('navContact')}
@@ -349,7 +352,7 @@ export function Navbar() {
         {mobileOpen && (
           <div className="xl:hidden bg-white dark:bg-[#0D223B] border-t border-slate-200 dark:border-white/10 shadow-xl max-h-[calc(100vh-6.5rem)] overflow-y-auto">
             <nav aria-label="Mobile Navigation" className="px-6 py-4 divide-y divide-slate-200/80 dark:divide-white/10">
-              <Link to="/" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
+              <Link href="/" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
                 {t('navHome')}
               </Link>
 
@@ -365,7 +368,7 @@ export function Navbar() {
                 {mobileExpanded === 'about' && (
                   <div className="pb-3 pl-4 space-y-2">
                     {aboutLinks.map((item) => (
-                      <Link key={item.to} to={item.to} className="block py-1 text-sm text-slate-600 dark:text-slate-300">
+                      <Link key={item.to} href={item.to} className="block py-1 text-sm text-slate-600 dark:text-slate-300">
                         {item.label}
                       </Link>
                     ))}
@@ -396,7 +399,7 @@ export function Navbar() {
                         <ExternalLink className="w-3.5 h-3.5 text-[#ED1C24]" />
                       </a>
                     ))}
-                    <Link to="/companies" className="block py-1 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]">
+                    <Link href="/companies" className="block py-1 text-xs font-semibold text-[#00529C] dark:text-[#00AEEF]">
                       {t('viewAllCompanies')}
                     </Link>
                   </div>
@@ -415,7 +418,7 @@ export function Navbar() {
                 {mobileExpanded === 'projects' && (
                   <div className="pb-3 pl-4 space-y-2">
                     {projectLinks.map((item) => (
-                      <Link key={item.to} to={item.to} className="block py-1 text-sm text-slate-600 dark:text-slate-300">
+                      <Link key={item.to} href={item.to} className="block py-1 text-sm text-slate-600 dark:text-slate-300">
                         {item.label}
                       </Link>
                     ))}
@@ -423,19 +426,19 @@ export function Navbar() {
                 )}
               </div>
 
-              <Link to="/clients" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
+              <Link href="/clients" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
                 {t('navClients')}
               </Link>
-              <Link to="/news" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
+              <Link href="/news" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
                 {t('navNews')}
               </Link>
-              <Link to="/careers" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
+              <Link href="/careers" className="block py-3 text-sm font-medium text-[#0B1F35] dark:text-white">
                 {t('navCareers')}
               </Link>
 
               <div className="pt-4">
                 <Link
-                  to="/contact"
+                  href="/contact"
                   className="block w-full text-center px-5 py-3 bg-[#ED1C24] text-white text-sm font-semibold"
                 >
                   {t('navContact')}

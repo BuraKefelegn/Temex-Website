@@ -1,12 +1,12 @@
 import type { LocalizedText } from '../context/LanguageContext';
 
 export const MEDIA_ASSETS = {
-  heroSkyline: '/src/assets/images/hero_tsemex_skyline_1798289257219.jpg',
-  globalEnterprise: '/src/assets/images/company_global_enterprise_1798289256527.jpg',
-  rezuInvestment: '/src/assets/images/company_rezu_investment_1798289257359.jpg',
-  rayconConstruction: '/src/assets/images/company_raycon_construction_1798289258032.jpg',
-  electromechanical: '/src/assets/images/unit_electromechanical_1798289258310.jpg',
-  corporateAtrium: '/src/assets/images/about_corporate_architecture_1798289257224.jpg',
+  heroSkyline: '/images/hero_tsemex_skyline_1798289257219.jpg',
+  globalEnterprise: '/images/company_global_enterprise_1798289256527.jpg',
+  rezuInvestment: '/images/company_rezu_investment_1798289257359.jpg',
+  rayconConstruction: '/images/company_raycon_construction_1798289258032.jpg',
+  electromechanical: '/images/unit_electromechanical_1798289258310.jpg',
+  corporateAtrium: '/images/about_corporate_architecture_1798289257224.jpg',
 } as const;
 
 /**

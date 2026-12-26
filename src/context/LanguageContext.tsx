@@ -57,7 +57,10 @@ const UI_TEXT = {
     sliderTitle: 'Six Pillars of Tsemex Business Group',
     sliderSubtitle: 'Swipe or navigate to explore our three direct companies and three specialized operating divisions.',
     learnMore: 'Learn More',
+    discoverMore: 'Discover More',
     viewAllCompanies: 'View Full Group Structure',
+    megaMenuTitle: 'Direct Group Companies',
+    megaMenuSubtitle: 'Each independent company opens in a new browser tab.',
     // Projects
     projectsEyebrow: 'Portfolio Showcase',
     projectsTitle: 'Key Completed & Ongoing Projects',
@@ -67,10 +70,17 @@ const UI_TEXT = {
     viewProject: 'View Project Details',
     completedProjectsLink: 'Completed Projects',
     ongoingProjectsLink: 'Ongoing Projects',
-    // Partners
+    // Clients & Partners
     partnersEyebrow: 'Institutional Network',
     partnersTitle: 'Clients & Partners',
-    partnersLink: 'View Partner Directory',
+    ourClientsEyebrow: 'Organizations We Serve',
+    ourClientsTitle: 'Our Clients',
+    ourClientsSubtitle: 'Public utilities, authorities, and institutions commissioning Tsemex engineering, water, and construction projects.',
+    ourPartnersEyebrow: 'Strategic Collaborators',
+    ourPartnersTitle: 'Our Partners',
+    ourPartnersSubtitle: 'International development bodies, hospitality brands, and commercial partners working alongside Tsemex Business Group.',
+    partnersLink: 'View Full Directory',
+    clientsLink: 'View Clients Directory',
     partnersNote:
       'Includes publicly documented collaborators from tsemex.com alongside upload-ready logo slots manageable via the Admin Dashboard.',
     // News
@@ -148,7 +158,10 @@ const UI_TEXT = {
     sliderTitle: 'የጸሜክስ ቢዝነስ ግሩፕ ስድስቱ ምሰሶዎች',
     sliderSubtitle: 'ሶስቱን ቀጥተኛ ኩባንያዎች እና ሶስቱን ልዩ የስራ ክፍሎች ለማሰስ ያንሸራትቱ ወይም ቀስቶቹን ይጠቀሙ።',
     learnMore: 'ተጨማሪ ይወቁ',
+    discoverMore: 'ተጨማሪ ይመልከቱ',
     viewAllCompanies: 'ሙሉ የቡድኑን መዋቅር ይመልከቱ',
+    megaMenuTitle: 'ቀጥተኛ የቡድኑ ኩባንያዎች',
+    megaMenuSubtitle: 'እያንዳንዱ ነፃ ኩባንያ በአዲስ ትር ይከፈታል።',
     // Projects
     projectsEyebrow: 'የፕሮጀክት ስብስብ',
     projectsTitle: 'ዋና ዋና የተጠናቀቁ እና በሂደት ላይ ያሉ ፕሮጀክቶች',
@@ -158,10 +171,17 @@ const UI_TEXT = {
     viewProject: 'የፕሮጀክት ዝርዝር ይመልከቱ',
     completedProjectsLink: 'የተጠናቀቁ ፕሮጀክቶች',
     ongoingProjectsLink: 'በሂደት ላይ ያሉ ፕሮጀክቶች',
-    // Partners
+    // Clients & Partners
     partnersEyebrow: 'ተቋማዊ ትስስር',
     partnersTitle: 'ደንበኞች እና አጋሮች',
-    partnersLink: 'ሁሉንም አጋሮች ይመልከቱ',
+    ourClientsEyebrow: 'የምናገለግላቸው ተቋማት',
+    ourClientsTitle: 'ደንበኞቻችን',
+    ourClientsSubtitle: 'የጸሜክስ የምህንድስና፣ የውሃ እና የግንባታ ፕሮጀክቶችን የሚያሰሩ የህዝብ ተቋማትና ባለስልጣናት።',
+    ourPartnersEyebrow: 'ስትራቴጂካዊ ትብብሮች',
+    ourPartnersTitle: 'አጋሮቻችን',
+    ourPartnersSubtitle: 'ከጸሜክስ ቢዝነስ ግሩፕ ጋር የሚተባበሩ ዓለም አቀፍ የልማት ተቋማት፣ የሆስፒታሊቲ ብራንዶች እና የንግድ አጋሮች።',
+    partnersLink: 'ሙሉ ማውጫ ይመልከቱ',
+    clientsLink: 'የደንበኞች ማውጫ',
     partnersNote:
       'ከ tsemex.com የተወሰዱ ይፋዊ አጋሮችን እና በአስተዳደር ዳሽቦርድ የሚጨመሩ የሎጎ ቦታዎችን ያካትታል።',
     // News

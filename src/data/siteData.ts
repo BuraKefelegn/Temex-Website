@@ -2,6 +2,12 @@ import type { LocalizedText } from '../context/LanguageContext';
 
 export const MEDIA_ASSETS = {
   heroSkyline: '/images/hero_tsemex_skyline_1798289257219.jpg',
+  heroGlobalEnterprise: '/images/hero_global_enterprise_v2_1798300117896.jpg',
+  heroRayconConstruction: '/images/hero_raycon_construction_1798300102863.jpg',
+  heroRezuInvestment: '/images/hero_rezu_investment_1798300103348.jpg',
+  heroRealEstate: '/images/hero_real_estate_v2_1798300117143.jpg',
+  heroElectromechanical: '/images/hero_electromechanical_1798300103652.jpg',
+  heroTradingHouse: '/images/hero_trading_house_1798300103939.jpg',
   globalEnterprise: '/images/company_global_enterprise_1798289256527.jpg',
   rezuInvestment: '/images/company_rezu_investment_1798289257359.jpg',
   rayconConstruction: '/images/company_raycon_construction_1798289258032.jpg',
@@ -49,6 +55,7 @@ export interface CompanyEntity {
   name: LocalizedText;
   shortName: LocalizedText;
   tier: CompanyTier;
+  relationshipLabel: LocalizedText;
   parentSlug?: string;
   parentName?: LocalizedText;
   sector: LocalizedText;
@@ -57,6 +64,7 @@ export interface CompanyEntity {
   activities: LocalizedText[];
   services: { title: LocalizedText; description: LocalizedText }[];
   coverImage: string;
+  heroImage: string;
   coverVariant?: 'photo' | 'blueprint';
   badgeCode: string;
   accentColor: string;
@@ -152,6 +160,10 @@ export const COMPANIES: CompanyEntity[] = [
     name: { en: 'Tsemex Global Enterprise Plc', am: 'ጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ' },
     shortName: { en: 'Tsemex Global Enterprise', am: 'ጸሜክስ ግሎባል ኢንተርፕራይዝ' },
     tier: 'direct',
+    relationshipLabel: {
+      en: 'A Tsemex Business Group Company',
+      am: 'የጸሜክስ ቢዝነስ ግሩፕ ኩባንያ',
+    },
     badgeCode: 'TGE',
     accentColor: '#00529C',
     sector: {
@@ -202,6 +214,7 @@ export const COMPANIES: CompanyEntity[] = [
       },
     ],
     coverImage: MEDIA_ASSETS.globalEnterprise,
+    heroImage: MEDIA_ASSETS.heroGlobalEnterprise,
     contactDesk: { en: 'Tsemex Global Enterprise Plc — Head Office', am: 'ጸሜክስ ግሎባል ኢንተርፕራይዝ — ዋና ቢሮ' },
     email: SITE_CONTACT.email,
     phone: SITE_CONTACT.phonePrimary,
@@ -209,71 +222,15 @@ export const COMPANIES: CompanyEntity[] = [
     childUnitSlugs: ['tsemex-real-estate', 'tsemex-electromechanical', 'tsemex-trading-house'],
   },
   {
-    slug: 'rezu-investment-group',
-    subdomainTarget: 'rezu.tsemex.com',
-    name: { en: 'Rezu Investment Group', am: 'ረዙ ኢንቨስትመንት ግሩፕ' },
-    shortName: { en: 'Rezu Investment Group', am: 'ረዙ ኢንቨስትመንት ግሩፕ' },
-    tier: 'direct',
-    badgeCode: 'RIG',
-    accentColor: '#00AEEF',
-    sector: {
-      en: 'Strategic Investment & Capital Stewardship',
-      am: 'ስትራቴጂካዊ ኢንቨስትመንት እና ካፒታል አስተዳደር',
-    },
-    summary: {
-      en: 'Investment arm of Tsemex Business Group dedicated to disciplined capital allocation, real-asset evaluation, and long-term partnership structuring.',
-      am: 'የጸሜክስ ቢዝነስ ግሩፕ የኢንቨስትመንት ክንፍ ሆኖ በጥናት ላይ የተመሰረተ ካፒታል ማሰማራት እና ዘላቂ አጋርነትን ይመራል።',
-    },
-    overview: [
-      {
-        en: 'Rezu Investment Group serves as the dedicated investment pillar within Tsemex Business Group, structured to evaluate and steward scalable commercial opportunities across Ethiopia’s essential growth sectors.',
-        am: 'ረዙ ኢንቨስትመንት ግሩፕ በኢትዮጵያ ውስጥ ባሉ ቁልፍ የእድገት ዘርፎች ዘላቂ የንግድ እድሎችን ለመገምገምና ለመምራት የተቋቋመ የቡድኑ የኢንቨስትመንት ክንፍ ነው።',
-      },
-      {
-        en: 'Official portfolio disclosures, investment criteria, and dedicated subdomain content (rezu.tsemex.com) can be expanded directly through the Admin Dashboard without editing code.',
-        am: 'ይፋዊ የኢንቨስትመንት ፖርትፎሊዮ መረጃዎች እና የንዑስ ጎራ ይዘቶች (rezu.tsemex.com) በአስተዳደር ዳሽቦርድ በቀላሉ ይታደሳሉ።',
-      },
-    ],
-    activities: [
-      { en: 'Strategic equity and real-asset investment assessment', am: 'የስትራቴጂክ ኢንቨስትመንት እና የንብረት ግምገማ' },
-      { en: 'Portfolio governance and operational alignment', am: 'የፖርትፎሊዮ አስተዳደር እና የአሰራር ማጣጣም' },
-      { en: 'Institutional co-investment and joint venture structuring', am: 'የጋራ ኢንቨስትመንት እና የአጋርነት ማዋቀር' },
-    ],
-    services: [
-      {
-        title: { en: 'Capital Deployment & Advisory', am: 'ካፒታል ማሰማራት እና ምክር' },
-        description: {
-          en: 'Rigorous due diligence and commercial structuring for long-term ventures.',
-          am: 'ለረጅም ጊዜ ስራዎች ጥልቅ የአዋጭነት ጥናት እና የንግድ መዋቅር ዝግጅት።',
-        },
-      },
-      {
-        title: { en: 'Portfolio Stewardship', am: 'የፖርትፎሊዮ ክትትል' },
-        description: {
-          en: 'Disciplined governance and performance oversight supporting group companies.',
-          am: 'ለቡድኑ ኩባንያዎች የተጠናከረ የአስተዳደር እና የአፈጻጸም ክትትል።',
-        },
-      },
-      {
-        title: { en: 'Partnership Structuring', am: 'የአጋርነት ማዋቀር' },
-        description: {
-          en: 'Aligning investors, technical operators, and institutional stakeholders.',
-          am: 'ባለሀብቶችን፣ ቴክኒካል አስፈጻሚዎችን እና ተቋማዊ አጋሮችን ማስተሳሰር።',
-        },
-      },
-    ],
-    coverImage: MEDIA_ASSETS.rezuInvestment,
-    contactDesk: { en: 'Rezu Investment Group — Investment Relations', am: 'ረዙ ኢንቨስትመንት ግሩፕ — የኢንቨስትመንት ግንኙነት' },
-    email: SITE_CONTACT.email,
-    phone: SITE_CONTACT.phonePrimary,
-    locationNote: SITE_CONTACT.addressFull,
-  },
-  {
     slug: 'raycon-construction',
     subdomainTarget: 'rayconconstruction.tsemex.com',
     name: { en: 'Raycon Construction', am: 'ሬይኮን ኮንስትራክሽን' },
     shortName: { en: 'Raycon Construction', am: 'ሬይኮን ኮንስትራክሽን' },
     tier: 'direct',
+    relationshipLabel: {
+      en: 'A Tsemex Business Group Company',
+      am: 'የጸሜክስ ቢዝነስ ግሩፕ ኩባንያ',
+    },
     badgeCode: 'RCN',
     accentColor: '#ED1C24',
     sector: {
@@ -324,7 +281,73 @@ export const COMPANIES: CompanyEntity[] = [
       },
     ],
     coverImage: MEDIA_ASSETS.rayconConstruction,
+    heroImage: MEDIA_ASSETS.heroRayconConstruction,
     contactDesk: { en: 'Raycon Construction — Projects & Tendering', am: 'ሬይኮን ኮንስትራክሽን — ፕሮጀክቶች እና ጨረታ' },
+    email: SITE_CONTACT.email,
+    phone: SITE_CONTACT.phonePrimary,
+    locationNote: SITE_CONTACT.addressFull,
+  },
+  {
+    slug: 'rezu-investment-group',
+    subdomainTarget: 'rezu.tsemex.com',
+    name: { en: 'Rezu Investment Group', am: 'ረዙ ኢንቨስትመንት ግሩፕ' },
+    shortName: { en: 'Rezu Investment Group', am: 'ረዙ ኢንቨስትመንት ግሩፕ' },
+    tier: 'direct',
+    relationshipLabel: {
+      en: 'A Tsemex Business Group Company',
+      am: 'የጸሜክስ ቢዝነስ ግሩፕ ኩባንያ',
+    },
+    badgeCode: 'RIG',
+    accentColor: '#00AEEF',
+    sector: {
+      en: 'Strategic Investment & Capital Stewardship',
+      am: 'ስትራቴጂካዊ ኢንቨስትመንት እና ካፒታል አስተዳደር',
+    },
+    summary: {
+      en: 'Investment arm of Tsemex Business Group dedicated to disciplined capital allocation, real-asset evaluation, and long-term partnership structuring.',
+      am: 'የጸሜክስ ቢዝነስ ግሩፕ የኢንቨስትመንት ክንፍ ሆኖ በጥናት ላይ የተመሰረተ ካፒታል ማሰማራት እና ዘላቂ አጋርነትን ይመራል።',
+    },
+    overview: [
+      {
+        en: 'Rezu Investment Group serves as the dedicated investment pillar within Tsemex Business Group, structured to evaluate and steward scalable commercial opportunities across Ethiopia’s essential growth sectors.',
+        am: 'ረዙ ኢንቨስትመንት ግሩፕ በኢትዮጵያ ውስጥ ባሉ ቁልፍ የእድገት ዘርፎች ዘላቂ የንግድ እድሎችን ለመገምገምና ለመምራት የተቋቋመ የቡድኑ የኢንቨስትመንት ክንፍ ነው።',
+      },
+      {
+        en: 'Official portfolio disclosures, investment criteria, and dedicated subdomain content (rezu.tsemex.com) can be expanded directly through the Admin Dashboard without editing code.',
+        am: 'ይፋዊ የኢንቨስትመንት ፖርትፎሊዮ መረጃዎች እና የንዑስ ጎራ ይዘቶች (rezu.tsemex.com) በአስተዳደር ዳሽቦርድ በቀላሉ ይታደሳሉ።',
+      },
+    ],
+    activities: [
+      { en: 'Strategic equity and real-asset investment assessment', am: 'የስትራቴጂክ ኢንቨስትመንት እና የንብረት ግምገማ' },
+      { en: 'Portfolio governance and operational alignment', am: 'የፖርትፎሊዮ አስተዳደር እና የአሰራር ማጣጣም' },
+      { en: 'Institutional co-investment and joint venture structuring', am: 'የጋራ ኢንቨስትመንት እና የአጋርነት ማዋቀር' },
+    ],
+    services: [
+      {
+        title: { en: 'Capital Deployment & Advisory', am: 'ካፒታል ማሰማራት እና ምክር' },
+        description: {
+          en: 'Rigorous due diligence and commercial structuring for long-term ventures.',
+          am: 'ለረጅም ጊዜ ስራዎች ጥልቅ የአዋጭነት ጥናት እና የንግድ መዋቅር ዝግጅት።',
+        },
+      },
+      {
+        title: { en: 'Portfolio Stewardship', am: 'የፖርትፎሊዮ ክትትል' },
+        description: {
+          en: 'Disciplined governance and performance oversight supporting group companies.',
+          am: 'ለቡድኑ ኩባንያዎች የተጠናከረ የአስተዳደር እና የአፈጻጸም ክትትል።',
+        },
+      },
+      {
+        title: { en: 'Partnership Structuring', am: 'የአጋርነት ማዋቀር' },
+        description: {
+          en: 'Aligning investors, technical operators, and institutional stakeholders.',
+          am: 'ባለሀብቶችን፣ ቴክኒካል አስፈጻሚዎችን እና ተቋማዊ አጋሮችን ማስተሳሰር።',
+        },
+      },
+    ],
+    coverImage: MEDIA_ASSETS.rezuInvestment,
+    heroImage: MEDIA_ASSETS.heroRezuInvestment,
+    contactDesk: { en: 'Rezu Investment Group — Investment Relations', am: 'ረዙ ኢንቨስትመንት ግሩፕ — የኢንቨስትመንት ግንኙነት' },
     email: SITE_CONTACT.email,
     phone: SITE_CONTACT.phonePrimary,
     locationNote: SITE_CONTACT.addressFull,
@@ -334,6 +357,10 @@ export const COMPANIES: CompanyEntity[] = [
     name: { en: 'Tsemex Real Estate', am: 'ጸሜክስ ሪል እስቴት' },
     shortName: { en: 'Tsemex Real Estate', am: 'ጸሜክስ ሪል እስቴት' },
     tier: 'unit',
+    relationshipLabel: {
+      en: 'Part of Tsemex Global Enterprise Plc',
+      am: 'የጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ አካል',
+    },
     parentSlug: 'tsemex-global-enterprise',
     parentName: { en: 'Tsemex Global Enterprise Plc', am: 'ጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ' },
     badgeCode: 'TRE',
@@ -385,6 +412,7 @@ export const COMPANIES: CompanyEntity[] = [
       },
     ],
     coverImage: MEDIA_ASSETS.corporateAtrium,
+    heroImage: MEDIA_ASSETS.heroRealEstate,
     contactDesk: { en: 'Tsemex Real Estate — Sales & Hospitality Desk', am: 'ጸሜክስ ሪል እስቴት — ሽያጭ እና ሆስፒታሊቲ' },
     email: SITE_CONTACT.email,
     phone: SITE_CONTACT.phonePrimary,
@@ -395,6 +423,10 @@ export const COMPANIES: CompanyEntity[] = [
     name: { en: 'Tsemex Grade-I ElectroMechanical', am: 'ጸሜክስ ደረጃ 1 ኤሌክትሮሜካኒካል' },
     shortName: { en: 'Grade-I ElectroMechanical', am: 'ደረጃ 1 ኤሌክትሮሜካኒካል' },
     tier: 'unit',
+    relationshipLabel: {
+      en: 'Part of Tsemex Global Enterprise Plc',
+      am: 'የጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ አካል',
+    },
     parentSlug: 'tsemex-global-enterprise',
     parentName: { en: 'Tsemex Global Enterprise Plc', am: 'ጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ' },
     badgeCode: 'TEM',
@@ -447,6 +479,7 @@ export const COMPANIES: CompanyEntity[] = [
       },
     ],
     coverImage: MEDIA_ASSETS.electromechanical,
+    heroImage: MEDIA_ASSETS.heroElectromechanical,
     contactDesk: { en: 'Tsemex Grade-I ElectroMechanical — Engineering', am: 'ጸሜክስ ደረጃ 1 ኤሌክትሮሜካኒካል — ምህንድስና' },
     email: SITE_CONTACT.email,
     phone: SITE_CONTACT.phonePrimary,
@@ -457,6 +490,10 @@ export const COMPANIES: CompanyEntity[] = [
     name: { en: 'Tsemex Trading House', am: 'ጸሜክስ ትሬዲንግ ሀውስ' },
     shortName: { en: 'Tsemex Trading House', am: 'ጸሜክስ ትሬዲንግ ሀውስ' },
     tier: 'unit',
+    relationshipLabel: {
+      en: 'Part of Tsemex Global Enterprise Plc',
+      am: 'የጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ አካል',
+    },
     parentSlug: 'tsemex-global-enterprise',
     parentName: { en: 'Tsemex Global Enterprise Plc', am: 'ጸሜክስ ግሎባል ኢንተርፕራይዝ ኃ/የተ/የግ/ማ' },
     badgeCode: 'TTH',
@@ -508,8 +545,8 @@ export const COMPANIES: CompanyEntity[] = [
         },
       },
     ],
-    coverImage: MEDIA_ASSETS.heroSkyline,
-    coverVariant: 'blueprint',
+    coverImage: MEDIA_ASSETS.heroTradingHouse,
+    heroImage: MEDIA_ASSETS.heroTradingHouse,
     contactDesk: { en: 'Tsemex Trading House — Import & Export Desk', am: 'ጸሜክስ ትሬዲንግ ሀውስ — አስመጪ እና ላኪ ክፍል' },
     email: SITE_CONTACT.email,
     phone: SITE_CONTACT.phonePrimary,
@@ -807,6 +844,71 @@ export const TESTIMONIALS: TestimonialItem[] = [
   },
 ];
 
+export const CLIENTS: PartnerItem[] = [
+  {
+    id: 'c-aawsa',
+    name: 'AAWSDRPO',
+    sector: 'Water & Infrastructure',
+    code: 'AAW',
+    verifiedFromSource: true,
+    description: {
+      en: 'Addis Ababa Water & Sanitation Development & Rehabilitation Project Office — 5 package wastewater treatment plants.',
+      am: 'የአዲስ አበባ ውሃ እና ፍሳሽ ልማትና መልሶ ግንባታ ፕሮጀክት ጽ/ቤት — 5 ፓኬጅ የፍሳሽ ማጣሪያ ጣቢያዎች።',
+    },
+  },
+  {
+    id: 'c-twrb',
+    name: 'Tigray Water Resource Bureau',
+    sector: 'Water & Infrastructure',
+    code: 'TWR',
+    verifiedFromSource: true,
+    description: {
+      en: 'Gereb Segen Water Supply Project (Mekelle) commissioning authority.',
+      am: 'የገረብ ሰገን የውሃ አቅርቦት ፕሮጀክት (መቐለ) ባለቤት ተቋም።',
+    },
+  },
+  {
+    id: 'c-slot-1',
+    name: 'Client Logo Slot 01',
+    sector: 'Water & Infrastructure',
+    code: 'CL 01',
+    description: {
+      en: 'Upload official municipal or institutional client PNG/SVG logo via Admin Dashboard.',
+      am: 'ይፋዊ የማዘጋጃ ቤት ወይም ተቋማዊ ደንበኛ ሎጎ በአስተዳደር ዳሽቦርድ ይጫናል።',
+    },
+  },
+  {
+    id: 'c-slot-2',
+    name: 'Client Logo Slot 02',
+    sector: 'Hospitality & Real Estate',
+    code: 'CL 02',
+    description: {
+      en: 'Upload official corporate or university client logo preserving natural proportions.',
+      am: 'የመጀመሪያውን መጠን ሳያዛባ ይፋዊ የደንበኛ ሎጎ ይጫናል።',
+    },
+  },
+  {
+    id: 'c-slot-3',
+    name: 'Client Logo Slot 03',
+    sector: 'Supply & Commercial',
+    code: 'CL 03',
+    description: {
+      en: 'Upload industrial park or public sector commissioning client logo.',
+      am: 'የኢንዱስትሪ ፓርክ ወይም የመንግስት ተቋም ደንበኛ ሎጎ ይጫናል።',
+    },
+  },
+  {
+    id: 'c-slot-4',
+    name: 'Client Logo Slot 04',
+    sector: 'Water & Infrastructure',
+    code: 'CL 04',
+    description: {
+      en: 'Upload regional bureau or institutional client logo via Admin Dashboard.',
+      am: 'የክልል ቢሮ ወይም ተቋማዊ ደንበኛ ሎጎ በአስተዳደር ዳሽቦርድ ይጫናል።',
+    },
+  },
+];
+
 export const PARTNERS: PartnerItem[] = [
   {
     id: 'p-giz',
@@ -817,17 +919,6 @@ export const PARTNERS: PartnerItem[] = [
     description: {
       en: 'German Development Cooperation — collaborated on 15-university wastewater treatment plants.',
       am: 'የጀርመን ልማት ትብብር — በ15 ዩኒቨርሲቲዎች የፍሳሽ ማጣሪያ ጣቢያ ፕሮጀክት ትብብር።',
-    },
-  },
-  {
-    id: 'p-aawsa',
-    name: 'AAWSDRPO',
-    sector: 'Water & Infrastructure',
-    code: 'AAW',
-    verifiedFromSource: true,
-    description: {
-      en: 'Addis Ababa Water & Sanitation Development & Rehabilitation Project Office.',
-      am: 'የአዲስ አበባ ውሃ እና ፍሳሽ ልማትና መልሶ ግንባታ ፕሮጀክት ጽ/ቤት።',
     },
   },
   {
@@ -842,51 +933,40 @@ export const PARTNERS: PartnerItem[] = [
     },
   },
   {
-    id: 'p-twrb',
-    name: 'Tigray Water Resource Bureau',
-    sector: 'Water & Infrastructure',
-    code: 'TWR',
-    verifiedFromSource: true,
-    description: {
-      en: 'Gereb Segen Water Supply Project (Mekelle) commissioning authority.',
-      am: 'የገረብ ሰገን የውሃ አቅርቦት ፕሮጀክት (መቐለ) ባለቤት ተቋም።',
-    },
-  },
-  {
     id: 'p-slot-1',
     name: 'Partner Logo Slot 01',
     sector: 'Supply & Commercial',
-    code: 'LOG 01',
+    code: 'PT 01',
     description: {
-      en: 'Upload official client or partner PNG/SVG logo via Admin Dashboard.',
-      am: 'ይፋዊ የደንበኛ ወይም የአጋር ሎጎ በአስተዳደር ዳሽቦርድ ይጫናል።',
+      en: 'Upload international OEM equipment supplier or commercial partner PNG/SVG logo.',
+      am: 'የዓለም አቀፍ መሳሪያ አቅራቢ ወይም የንግድ አጋር ሎጎ ይጫናል።',
     },
   },
   {
     id: 'p-slot-2',
     name: 'Partner Logo Slot 02',
     sector: 'International Cooperation',
-    code: 'LOG 02',
+    code: 'PT 02',
     description: {
-      en: 'Upload official partner logo preserving original proportions.',
-      am: 'የመጀመሪያውን መጠን ሳያዛባ ይፋዊ የአጋር ሎጎ ይጫናል።',
+      en: 'Upload official development cooperation or engineering partner logo.',
+      am: 'ይፋዊ የልማት ትብብር ወይም የምህንድስና አጋር ሎጎ ይጫናል።',
     },
   },
   {
     id: 'p-slot-3',
     name: 'Partner Logo Slot 03',
     sector: 'Supply & Commercial',
-    code: 'LOG 03',
+    code: 'PT 03',
     description: {
-      en: 'Upload international OEM supplier or banking partner logo.',
-      am: 'የዓለም አቀፍ አቅራቢ ወይም የባንክ አጋር ሎጎ ይጫናል።',
+      en: 'Upload banking, trade finance, or logistics partner logo preserving proportions.',
+      am: 'የባንክ፣ የንግድ ፋይናንስ ወይም የሎጅስቲክስ አጋር ሎጎ ይጫናል።',
     },
   },
   {
     id: 'p-slot-4',
     name: 'Partner Logo Slot 04',
     sector: 'Hospitality & Real Estate',
-    code: 'LOG 04',
+    code: 'PT 04',
     description: {
       en: 'Upload hospitality or institutional real estate partner logo.',
       am: 'የሆስፒታሊቲ ወይም የሪል እስቴት አጋር ሎጎ ይጫናል።',

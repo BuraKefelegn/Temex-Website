@@ -1,19 +1,21 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Briefcase, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Briefcase, Mail, MapPin, Phone } from 'lucide-react';
 import {
   CAREER_VACANCIES,
-  DIRECT_COMPANIES,
+  CLIENTS,
   MEDIA_ASSETS,
   NEWS_ARTICLES,
+  PARTNERS,
   PROJECTS,
   SITE_CONTACT,
 } from '../data/siteData';
 import { useLanguage } from '../context/LanguageContext';
 import Link from 'next/link';
 import { CompanySlider } from '../components/CompanySlider';
-import { LogoMarquee } from '../components/LogoMarquee';
+import { HeroSlideshow } from '../components/HeroSlideshow';
+import { LogoSlider } from '../components/LogoMarquee';
 import { ResilientImage } from '../components/ResilientImage';
 import { Reveal } from '../components/Reveal';
 
@@ -32,88 +34,8 @@ export function HomePage() {
 
   return (
     <div className="bg-white dark:bg-[#071525] text-[#0B1F35] dark:text-slate-100 transition-colors">
-      {/* 1. HERO SECTION */}
-      <section className="relative bg-[#003A70] dark:bg-[#071525] text-white overflow-hidden">
-        <div className="absolute inset-0">
-          <ResilientImage
-            src={MEDIA_ASSETS.heroSkyline}
-            alt="Modern glass and limestone corporate headquarters complex"
-            className="w-full h-full object-cover object-right"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(90deg, #003A70 0%, #00529C 27%, rgba(0,82,156,0.88) 44%, rgba(7,21,37,0.48) 70%, rgba(7,21,37,0.28) 100%)',
-            }}
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                'linear-gradient(180deg, rgba(7,21,37,0.2) 0%, rgba(7,21,37,0) 45%, rgba(7,21,37,0.82) 100%)',
-            }}
-          />
-        </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-10 pt-20 pb-16 lg:pt-24 lg:pb-24 min-h-[72vh] flex flex-col justify-between">
-          <div className="max-w-2xl">
-            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-[#F8EF22] mb-5">
-              {t('heroEyebrow')}
-            </p>
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[4rem] font-semibold leading-[1.06] tracking-[-0.015em] text-white">
-              {t('heroTitle')}
-            </h1>
-            <div className="w-16 h-[3px] bg-[#ED1C24] my-7" />
-            <p className="text-base sm:text-lg text-white/88 leading-relaxed max-w-xl">
-              {t('heroSubtitle')}
-            </p>
-
-            <div className="mt-9 flex flex-wrap items-center gap-4">
-              <Link
-                href="/companies"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#ED1C24] text-white text-sm font-semibold hover:bg-[#C8141B] transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap shrink-0"
-              >
-                <span>{t('heroCtaCompanies')}</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </Link>
-              <Link
-                href="/projects/completed"
-                className="inline-flex items-center gap-2.5 px-7 py-3.5 border border-white/55 text-white text-sm font-medium hover:bg-white hover:text-[#00529C] transition-colors whitespace-nowrap shrink-0"
-              >
-                <span>{t('heroCtaProjects')}</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* 3 Direct Companies Strip */}
-          <div className="mt-14 pt-8 border-t border-white/20 grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {DIRECT_COMPANIES.map((company, idx) => (
-              <a
-                key={company.slug}
-                href={`/companies/${company.slug}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-start justify-between gap-4 pr-2"
-              >
-                <div>
-                  <span className="text-xs font-bold text-[#00AEEF] tabular-nums">
-                    0{idx + 1}.
-                  </span>
-                  <p className="text-sm font-semibold text-white group-hover:text-[#F8EF22] transition-colors mt-1">
-                    {pick(company.name)}
-                  </p>
-                  <p className="text-xs text-white/75 mt-1">{pick(company.sector)}</p>
-                </div>
-                <ArrowUpRight
-                  className="w-4 h-4 text-[#00AEEF] group-hover:text-[#F8EF22] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 mt-1"
-                  aria-hidden="true"
-                />
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* 1. SIX-SLIDE COMPANY HERO SLIDESHOW */}
+      <HeroSlideshow />
 
       {/* 2. ABOUT US */}
       <section className="py-20 lg:py-28 bg-white dark:bg-[#071525] transition-colors">
@@ -276,24 +198,68 @@ export function HomePage() {
         </div>
       </section>
 
-      {/* 5. CLIENTS & PARTNERS (Continuous Logo Slider) */}
-      <section className="py-20 bg-[#F4F6F9] dark:bg-[#0D223B] border-y border-slate-200/80 dark:border-white/10 transition-colors">
+      {/* 5A. OUR CLIENTS (Independent Logo Slider) */}
+      <section className="py-20 bg-[#F4F6F9] dark:bg-[#0D223B] border-t border-slate-200/80 dark:border-white/10 transition-colors">
         <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
-          <div>
+          <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2.5">
-              {t('partnersEyebrow')}
+              {t('ourClientsEyebrow')}
             </p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
-              {t('partnersTitle')}
+              {t('ourClientsTitle')}
             </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+              {t('ourClientsSubtitle')}
+            </p>
           </div>
-          <Link href="/clients" className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors">
+          <Link
+            href="/clients#our-clients"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors whitespace-nowrap shrink-0"
+          >
+            <span>{t('clientsLink')}</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </Link>
+        </div>
+
+        <LogoSlider
+          items={CLIENTS}
+          ariaLabel={t('ourClientsTitle')}
+          direction="left"
+          speedPxPerSec={32}
+          edgeFade="muted"
+        />
+      </section>
+
+      {/* 5B. OUR PARTNERS (Independent Logo Slider) */}
+      <section className="py-20 bg-white dark:bg-[#071525] border-y border-slate-200/80 dark:border-white/10 transition-colors">
+        <div className="max-w-7xl mx-auto px-6 lg:px-10 mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.14em] uppercase text-[#ED1C24] mb-2.5">
+              {t('ourPartnersEyebrow')}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-semibold text-[#00529C] dark:text-white">
+              {t('ourPartnersTitle')}
+            </h2>
+            <p className="text-sm text-slate-600 dark:text-slate-300 mt-2.5 leading-relaxed">
+              {t('ourPartnersSubtitle')}
+            </p>
+          </div>
+          <Link
+            href="/clients#our-partners"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-[#00529C] dark:text-[#00AEEF] hover:text-[#ED1C24] transition-colors whitespace-nowrap shrink-0"
+          >
             <span>{t('partnersLink')}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </Link>
         </div>
 
-        <LogoMarquee />
+        <LogoSlider
+          items={PARTNERS}
+          ariaLabel={t('ourPartnersTitle')}
+          direction="right"
+          speedPxPerSec={32}
+          edgeFade="white"
+        />
 
         <div className="max-w-7xl mx-auto px-6 lg:px-10 mt-6">
           <p className="text-xs text-slate-500 dark:text-slate-400">{t('partnersNote')}</p>
